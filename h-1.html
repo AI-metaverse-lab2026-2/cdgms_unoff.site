@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>학생 안내 (비공식)</title>
+<style>
+/* ✏️ 색·글꼴은 아래 :root 안의 변수만 바꾸면 됩니다. (시안: 자주색 탭) */
+:root{
+  --font:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif; /* 글꼴 */
+  --bg:#FAF6F6; --text:#2A2024; --sub:#6B5A60; --line:#E6D6DA; --soft:#F5EBED; /* 기본 색 */
+  --main:#8A2D45; --main-dark:#6A2034; --accent:#FFF0C2;  /* 포인트 색 */
+  --util-bg:#3A2A30; --hero-bg:linear-gradient(120deg,#6A2034,#9C3B55);
+  --radius:18px;  /* 카드 모서리 둥글기 */
+}
+/* ===== 공통 레이아웃 (모바일 우선) ===== */
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);font-size:1.05rem;line-height:1.7;color:var(--text);background:var(--bg)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.util{background:var(--util-bg);color:#fff;font-size:.85rem}
+.util .wrap{display:flex;justify-content:space-between;gap:8px;padding-top:6px;padding-bottom:6px}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px}
+.emblem{width:44px;height:44px;border-radius:50%;background:var(--main);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.logo strong{display:block;font-size:1.15rem;line-height:1.25;color:var(--main-dark)}
+.logo small{color:var(--sub);font-size:.8rem}
+.menu-btn{font:inherit;padding:8px 14px;border:1px solid var(--main);background:#fff;color:var(--main-dark);border-radius:6px;font-weight:700}
+nav{display:none;width:100%;flex-direction:column;padding-top:8px}
+nav.open{display:flex}
+nav a{padding:12px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--text);font-weight:700}
+nav a.on{color:var(--main)}
+/* 배너(자동으로 넘어가는 슬라이드) */
+.banner{position:relative;height:250px;overflow:hidden;background:var(--hero-bg);color:#fff}
+.slide{position:absolute;inset:0;display:flex;align-items:flex-end;background-size:cover;background-position:center;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+.slide.on{opacity:1;visibility:visible;transition-delay:0s}
+.slide .wrap{width:100%;padding-bottom:52px}
+.s-title{margin:0 0 6px;font-size:1.5rem;font-weight:800;line-height:1.35}
+.slide p{margin:0;max-width:34em}
+.b-ctl{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;align-items:center;gap:6px}
+.b-ctl button,.b-arrow{font:inherit;color:#fff;background:rgba(0,0,0,.45);border:0;border-radius:999px;cursor:pointer}
+.b-ctl button{min-width:32px;height:32px}
+#dots{display:flex;gap:2px}
+#dots button{background:none;position:relative}
+#dots button::after{content:"";position:absolute;inset:11px;border-radius:50%;background:rgba(255,255,255,.55)}
+#dots button[aria-current=true]::after{background:#fff;inset:9px}
+.b-arrow{position:absolute;top:50%;transform:translateY(-50%);width:36px;height:36px;font-size:1.4rem;line-height:1}
+.b-prev{left:8px}.b-next{right:8px}
+@media(prefers-reduced-motion:reduce){.slide{transition:none}}
+main{display:grid;gap:16px;padding-top:20px;padding-bottom:12px}
+.card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--main);border-radius:var(--radius);padding:20px}
+.card h2{margin:0 0 8px;font-size:1.3rem;color:var(--main-dark)}
+.card h3{margin:12px 0 4px;font-size:1.05rem}
+.btn{display:inline-block;margin-top:8px;padding:10px 22px;background:var(--main);color:#fff;border-radius:var(--radius);text-decoration:none;font-weight:700}
+.shortcuts{display:grid;gap:16px}
+.shortcuts a.card{text-decoration:none;color:inherit;display:block}
+.info{display:grid;gap:16px}
+.tabs{display:none}
+.note{color:var(--sub);font-size:.95rem;margin:4px 0}
+ul.meal,ul.events{margin:0;padding-left:1.2em}
+ul.events{list-style:none;padding:0}
+ul.events li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.date{min-width:5.5em;font-weight:700;color:var(--main-dark)}
+.allergy{font-size:.7em;color:var(--sub);margin-left:2px}
+.pick{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+select{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid var(--main);background:#fff;color:var(--text)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;text-align:center;min-width:320px}
+th,td{padding:8px 2px;border:1px solid var(--line)}
+th{background:var(--soft)}
+th.today,td.today{background:var(--accent);font-weight:700}
+footer{background:var(--util-bg);color:#fff;margin-top:20px;padding:20px 0 28px;font-size:.92rem}
+footer p{margin:4px 0;opacity:.9}
+a:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+@media(min-width:800px){
+  .menu-btn{display:none}
+  nav{display:flex;flex-direction:row;width:auto;padding:0;gap:2px}
+  nav a{border:0;padding:8px 14px}
+  .shortcuts{grid-template-columns:1fr 1fr}
+  .banner{height:360px}.s-title{font-size:2.1rem}.slide p{font-size:1.15rem}.slide .wrap{padding-bottom:64px}
+}
+
+/* 안 C: 자주색 - 급식·학사일정·시간표를 탭 하나로 묶어 화면을 간결하게 */
+main.wrap{padding-top:32px}                         /* 배너와 첫 카드 사이 여백 (숫자를 바꾸면 조절됨) */
+.card{border-top:6px solid var(--main)}        /* 카드 상단 색 선 두께 */
+select{border-radius:10px}
+.tabs{border-bottom:6px solid var(--main)}
+.tabs button:first-child{border-top-left-radius:var(--radius)}
+.tabs button:last-child{border-top-right-radius:var(--radius)}
+.tabs{display:flex}
+.tabs button{flex:1;font:inherit;font-weight:700;padding:12px 6px;border:1px solid var(--line);border-bottom:0;background:var(--soft);color:var(--main-dark);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--main);color:#fff;border-color:var(--main)}
+.info{gap:0}
+.info .card{border-top:0;border-radius:0 0 var(--radius) var(--radius)}
+.info[data-tab] .card{display:none}
+.info[data-tab=meal] #meal,.info[data-tab=schedule] #schedule,.info[data-tab=timetable] #timetable{display:block}
+@media(min-width:800px){
+  main{grid-template-columns:1fr 1fr}
+  .shortcuts{grid-template-columns:1fr}
+  .info{grid-column:1/-1}
+}
+</style>
+</head>
+<body>
+<div class="util"><div class="wrap"><span>학생이 만든 비공식 안내 누리집</span><span id="today"></span></div></div>
+<header class="top"><div class="wrap head">
+  <div class="logo"><span class="emblem">교표</span><div><strong id="brand"></strong><small>학생 안내 누리집</small></div></div>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">메뉴</button>
+  <nav id="menu" aria-label="주요 메뉴"></nav>
+</div></header>
+<!-- 배너: 내용은 아래 JS의 SITE.banner 에서 수정 -->
+<section class="banner" id="banner" aria-roledescription="carousel" aria-label="학교 안내 배너">
+  <div id="slides"></div>
+  <button class="b-arrow b-prev" aria-label="이전 배너">‹</button>
+  <button class="b-arrow b-next" aria-label="다음 배너">›</button>
+  <div class="b-ctl"><div id="dots"></div><button id="bPause" aria-label="자동 넘김 멈춤">❚❚</button></div>
+</section>
+<main class="wrap">
+  <!-- IB 소개 입구 -->
+  <section class="card ib" id="ib"><h2></h2><p></p><a class="btn" href="#"></a></section>
+  <!-- 학교 소개 · 학교 문서 바로가기 -->
+  <section class="shortcuts" id="shortcuts"></section>
+  <!-- 급식 · 학사일정 · 시간표 -->
+  <div class="info" id="info">
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <section class="card" id="meal"><h2></h2><div class="body">불러오는 중입니다.</div></section>
+    <section class="card" id="schedule"><h2></h2><div class="body">불러오는 중입니다.</div></section>
+    <section class="card" id="timetable">
+      <h2></h2><p class="note hint"></p>
+      <div class="pick"><select id="grade" aria-label="학년"></select><select id="klass" aria-label="반"></select></div>
+      <div class="scroll" id="ttBody"></div>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap" id="footer"></div></footer>
+<script>
+/* =====================================================
+   ✏️ 글 수정은 여기만! 페이지에 나오는 문구를 모아둔 곳입니다.
+   ===================================================== */
+const SITE = {
+  schoolName: "[학교 이름]",
+  banner: {
+    interval: 4000,   // 자동으로 넘어가는 간격 (밀리초, 4000 = 4초)
+    slides: [         // image: 사진 파일 경로 (파일이 없으면 색 배경으로 표시됨)
+      { image: "images/banner-1.jpg", title: "[학교 이름] 학생 안내",
+        text: "신입생과 재학생이 학교 생활에 필요한 정보를 쉽게 찾을 수 있도록 학생들이 직접 만든 안내 누리집입니다." },
+      { image: "images/banner-2.jpg", title: "질문하며 배우는 IB 교육",
+        text: "스스로 질문하고 탐구하는 IB 수업이 [학교 이름]에서 어떻게 이루어지는지 안내합니다." },
+      { image: "images/banner-3.jpg", title: "오늘 급식과 시간표를 한곳에서",
+        text: "급식, 학사일정, 시간표를 매일 자동으로 갱신하여 보여드립니다." }
+    ]
+  },
+  menu: [
+    { label: "홈", href: "#" },
+    { label: "학교 소개", href: "#" },
+    { label: "IB 소개", href: "#" },
+    { label: "학교 문서", href: "#" },
+    { label: "급식", href: "#meal" },
+    { label: "시간표", href: "#timetable" }
+  ],
+  ib: {
+    title: "IB 교육 안내",
+    text: "IB(International Baccalaureate)는 학생이 스스로 질문하고 탐구하며, 배운 내용을 삶과 연결하도록 돕는 국제 교육과정입니다. [학교 이름]의 IB 수업이 어떻게 운영되는지 쉽게 안내합니다.",
+    button: "자세히 보기", href: "#"
+  },
+  shortcuts: [
+    { title: "학교 소개", text: "[학교 이름]의 교육 목표와 학교 생활을 소개합니다.", href: "#" },
+    { title: "학교 문서", text: "가정통신문과 학교 규정을 한곳에서 확인할 수 있습니다.", href: "#" }
+  ],
+  meal: {
+    title: "오늘의 급식", file: "data/meal.json",
+    empty: "오늘은 등록된 급식 정보가 없습니다. 휴일이거나 아직 등록 전일 수 있습니다.",
+    error: "급식 정보를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.",
+    allergyNote: "메뉴 옆 숫자는 알레르기 유발 식품 번호입니다.",
+    labels: { breakfast: "조식", lunch: "중식", dinner: "석식" }
+  },
+  schedule: {
+    title: "학사일정", file: "data/schedule.json", max: 6,
+    empty: "예정된 학사일정이 없습니다.",
+    error: "학사일정을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요."
+  },
+  timetable: {
+    title: "시간표", file: "data/timetable.json",
+    hint: "학년과 반을 선택하면 시간표가 표시됩니다. 선택한 내용은 이 기기에 저장됩니다.",
+    error: "시간표를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요."
+  },
+  footer: {
+    notice: "학생이 만든 비공식 서비스이며 학교 공식 홈페이지를 대체하지 않습니다.",
+    sourceLabel: "데이터 출처", updatedLabel: "최종 갱신", none: "확인 중"
+  }
+};
+
+/* =====================================================
+   아래는 동작 코드입니다. 글만 고친다면 건드리지 않아도 됩니다.
+   ===================================================== */
+const $ = (sel) => document.querySelector(sel);
+const DAYS = ["일", "월", "화", "수", "목", "금", "토"];
+const PANELS = ["meal", "schedule", "timetable"];
+const loaded = {};  // 불러온 JSON의 출처·갱신 시각을 모아 푸터에 표시
+
+// localStorage가 막힌 환경에서도 오류가 나지 않게 감싼 함수
+function saveChoice(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
+function readChoice(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+
+// JSON 파일 읽기 (실패하면 오류를 던져서 호출한 곳에서 안내 문구를 보여줌)
+async function loadJson(file) {
+  const res = await fetch(file, { cache: "no-cache" });
+  if (!res.ok) throw new Error("HTTP " + res.status);
+  return res.json();
+}
+
+// 오늘 날짜를 "2026-12-04" 형태로 만들기
+function todayStr() {
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+}
+
+// 글 요소 만들기 도우미
+function el(tag, text, cls) {
+  const e = document.createElement(tag);
+  if (text) e.textContent = text;
+  if (cls) e.className = cls;
+  return e;
+}
+
+// 탭 전환 (시안 C에서만 보임. 다른 시안은 CSS로 모두 펼쳐 보여줌)
+function showTab(id) {
+  $("#info").dataset.tab = id;
+  document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.id === id));
+}
+
+/* ---------- 배너 (자동 슬라이드) ---------- */
+let cur = 0, timer = null;
+let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;  // 움직임 줄이기 설정이면 자동 넘김 끔
+
+function goTo(i) {
+  const slides = document.querySelectorAll(".slide");
+  cur = (i + slides.length) % slides.length;
+  slides.forEach((s, k) => { s.classList.toggle("on", k === cur); s.setAttribute("aria-hidden", k !== cur); });
+  document.querySelectorAll("#dots button").forEach((b, k) => b.setAttribute("aria-current", k === cur));
+}
+function stopAuto() { clearInterval(timer); }
+function startAuto() {            // 타이머를 새로 시작 (버튼을 누르면 간격이 다시 처음부터 셈)
+  stopAuto();
+  if (!paused) timer = setInterval(() => goTo(cur + 1), SITE.banner.interval);
+}
+function renderBanner() {
+  const slides = SITE.banner.slides, banner = $("#banner");
+  slides.forEach((s, k) => {
+    const d = el("div", "", "slide");
+    // 사진 위에 어두운 막을 깔아 글씨가 잘 보이게 함. 사진이 없으면 var(--hero-bg) 색이 보임
+    d.style.backgroundImage = "linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)), url('" + s.image + "'), var(--hero-bg)";
+    const wrap = el("div", "", "wrap");
+    wrap.append(el("div", s.title, "s-title"), el("p", s.text));
+    d.appendChild(wrap);
+    $("#slides").appendChild(d);
+    const dot = el("button", "");
+    dot.setAttribute("aria-label", (k + 1) + "번 배너 보기");
+    dot.onclick = () => { goTo(k); startAuto(); };
+    $("#dots").appendChild(dot);
+  });
+  $(".b-prev").onclick = () => { goTo(cur - 1); startAuto(); };
+  $(".b-next").onclick = () => { goTo(cur + 1); startAuto(); };
+  const pauseBtn = $("#bPause");
+  function syncPause() {
+    pauseBtn.textContent = paused ? "▶" : "❚❚";
+    pauseBtn.setAttribute("aria-label", paused ? "자동 넘김 시작" : "자동 넘김 멈춤");
+  }
+  pauseBtn.onclick = () => { paused = !paused; syncPause(); startAuto(); };
+  // 마우스를 올리거나 키보드로 조작하는 동안에는 잠시 멈춤
+  banner.addEventListener("mouseenter", stopAuto);
+  banner.addEventListener("mouseleave", startAuto);
+  banner.addEventListener("focusin", stopAuto);
+  banner.addEventListener("focusout", startAuto);
+  // 스마트폰: 좌우로 밀어서 넘기기
+  let x0 = null;
+  banner.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+  banner.addEventListener("touchend", (e) => {
+    if (x0 === null) return;
+    const dx = e.changedTouches[0].clientX - x0;
+    if (Math.abs(dx) > 40) goTo(cur + (dx < 0 ? 1 : -1));
+    x0 = null; startAuto();
+  });
+  syncPause(); goTo(0); startAuto();
+}
+
+/* ---------- 고정 문구 채우기 ---------- */
+function renderStatic() {
+  const now = new Date();
+  document.title = SITE.schoolName + " 학생 안내 (비공식)";
+  $("#today").textContent = now.getFullYear() + ". " + (now.getMonth() + 1) + ". " + now.getDate() + ".(" + DAYS[now.getDay()] + ")";
+  $("#brand").textContent = SITE.schoolName;
+  renderBanner();
+  SITE.menu.forEach((m, i) => {
+    const a = el("a", m.label, i === 0 ? "on" : "");
+    a.href = m.href;
+    a.addEventListener("click", () => {
+      const id = m.href.slice(1);
+      if (PANELS.includes(id)) showTab(id);
+      $("#menu").classList.remove("open");
+    });
+    $("#menu").appendChild(a);
+  });
+  const btn = $(".menu-btn");
+  btn.addEventListener("click", () => btn.setAttribute("aria-expanded", $("#menu").classList.toggle("open")));
+  $("#ib h2").textContent = SITE.ib.title;
+  $("#ib p").textContent = SITE.ib.text;
+  $("#ib .btn").textContent = SITE.ib.button;
+  $("#ib .btn").href = SITE.ib.href;
+  SITE.shortcuts.forEach((s) => {
+    const a = el("a", "", "card");
+    a.href = s.href;
+    a.append(el("h2", s.title), el("p", s.text, "note"));
+    $("#shortcuts").appendChild(a);
+  });
+  PANELS.forEach((id) => {
+    $("#" + id + " h2").textContent = SITE[id].title;
+    const b = el("button", SITE[id].title);
+    b.dataset.id = id; b.setAttribute("role", "tab");
+    b.addEventListener("click", () => showTab(id));
+    $("#tabs").appendChild(b);
+  });
+  $("#timetable .hint").textContent = SITE.timetable.hint;
+  showTab("meal");
+}
+
+/* ---------- 오늘의 급식 ---------- */
+function mealBlock(label, m) {
+  const box = el("div");
+  box.appendChild(el("h3", label + (m.kcal ? " (" + m.kcal + ")" : "")));
+  const ul = el("ul", "", "meal");
+  m.menu.forEach((it) => {
+    const li = el("li", it.name);
+    if (it.allergy) li.appendChild(el("sup", it.allergy, "allergy"));
+    ul.appendChild(li);
+  });
+  box.appendChild(ul);
+  return box;
+}
+
+async function renderMeal() {
+  const box = $("#meal .body");
+  try {
+    const data = await loadJson(SITE.meal.file);
+    loaded.meal = data;
+    const today = (data.meals || {})[todayStr()];
+    box.textContent = "";
+    const kinds = Object.keys(SITE.meal.labels).filter((k) => today && today[k]);
+    if (!kinds.length) { box.appendChild(el("p", SITE.meal.empty, "note")); return; }
+    kinds.forEach((k) => box.appendChild(mealBlock(SITE.meal.labels[k], today[k])));
+    box.appendChild(el("p", SITE.meal.allergyNote, "note"));
+  } catch (e) {
+    box.textContent = SITE.meal.error;
+  }
+}
+
+/* ---------- 학사일정 ---------- */
+async function renderSchedule() {
+  const box = $("#schedule .body");
+  try {
+    const data = await loadJson(SITE.schedule.file);
+    loaded.schedule = data;
+    const t = todayStr();
+    const list = (data.events || []).filter((e) => e.date >= t)
+      .sort((a, b) => a.date.localeCompare(b.date)).slice(0, SITE.schedule.max);
+    box.textContent = "";
+    if (!list.length) { box.appendChild(el("p", SITE.schedule.empty, "note")); return; }
+    const ul = el("ul", "", "events");
+    list.forEach((e) => {
+      const d = new Date(e.date + "T00:00:00");
+      const li = document.createElement("li");
+      li.append(el("span", (d.getMonth() + 1) + "." + d.getDate() + "(" + DAYS[d.getDay()] + ")", "date"), el("span", e.name));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  } catch (e) {
+    box.textContent = SITE.schedule.error;
+  }
+}
+
+/* ---------- 시간표 ---------- */
+let TT = null;  // 불러온 시간표 데이터
+
+function fillSelect(select, values, suffix, selected) {
+  select.textContent = "";
+  values.forEach((v) => {
+    const o = el("option", v + suffix);
+    o.value = v;
+    if (v === selected) o.selected = true;
+    select.appendChild(o);
+  });
+}
+
+// "1-1" 같은 키에서 학년 / 반 목록 뽑기
+function gradesOf() { return [...new Set(Object.keys(TT.classes).map((k) => k.split("-")[0]))]; }
+function klassesOf(g) { return Object.keys(TT.classes).filter((k) => k.startsWith(g + "-")).map((k) => k.split("-")[1]); }
+
+function drawTable() {
+  const key = $("#grade").value + "-" + $("#klass").value;
+  saveChoice("timetable-choice", key);
+  const plan = TT.classes[key] || {};
+  const todayName = DAYS[new Date().getDay()];
+  const table = document.createElement("table");
+  const head = table.insertRow();
+  head.appendChild(el("th", ""));
+  TT.days.forEach((d) => head.appendChild(el("th", d, d === todayName ? "today" : "")));
+  TT.periods.forEach((p, i) => {
+    const row = table.insertRow();
+    row.appendChild(el("th", p));
+    TT.days.forEach((d) => row.appendChild(el("td", (plan[d] && plan[d][i]) || "", d === todayName ? "today" : "")));
+  });
+  $("#ttBody").textContent = "";
+  $("#ttBody").appendChild(table);
+}
+
+async function renderTimetable() {
+  try {
+    TT = await loadJson(SITE.timetable.file);
+    loaded.timetable = TT;
+    const saved = (readChoice("timetable-choice") || "").split("-");   // 저장된 학년·반
+    const grades = gradesOf();
+    const g = grades.includes(saved[0]) ? saved[0] : grades[0];
+    fillSelect($("#grade"), grades, "학년", g);
+    fillSelect($("#klass"), klassesOf(g), "반", saved[1]);
+    $("#grade").onchange = () => { fillSelect($("#klass"), klassesOf($("#grade").value), "반"); drawTable(); };
+    $("#klass").onchange = drawTable;
+    drawTable();
+  } catch (e) {
+    $(".pick").hidden = true;
+    $("#ttBody").textContent = SITE.timetable.error;
+  }
+}
+
+/* ---------- 푸터 ---------- */
+function formatTime(iso) {
+  try { return new Date(iso).toLocaleString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short" }); }
+  catch (e) { return iso; }
+}
+
+function renderFooter() {
+  const f = SITE.footer, parts = Object.values(loaded);
+  const sources = [...new Set(parts.map((p) => p.source).filter(Boolean))].join(" / ") || f.none;
+  const newest = parts.map((p) => p.updated).filter(Boolean).sort().pop();
+  $("#footer").append(
+    el("p", f.notice),
+    el("p", f.sourceLabel + ": " + sources),
+    el("p", f.updatedLabel + ": " + (newest ? formatTime(newest) : f.none))
+  );
+}
+
+renderStatic();
+Promise.all([renderMeal(), renderSchedule(), renderTimetable()]).then(renderFooter);
+</script>
+</body>
+</html>
