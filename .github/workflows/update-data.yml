@@ -21,11 +21,12 @@ jobs:
   update:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7          # Node 24로 동작하는 최신 주 버전
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7        # Node 24로 동작하는 최신 주 버전
         with:
-          node-version: 20
+          node-version: 24                 # update-data.mjs 를 실행할 Node.js 버전
+          package-manager-cache: false     # package.json 이 없는 저장소이므로 자동 캐시를 끔
 
       - name: NEIS 자료를 받아 JSON으로 저장
         run: node scripts/update-data.mjs
