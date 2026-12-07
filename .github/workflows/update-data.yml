@@ -1,0 +1,48 @@
+# 매일 새벽 NEIS에서 급식·학사일정·시간표를 받아 JSON 파일로 저장합니다.
+#   meal/data/meal.json · schedule/data/schedule.json · timetable/data/timetable.json
+# 실제 가져오기와 가공은 scripts/update-data.mjs 가 맡고, 이 파일은 "언제, 어떤 키로 실행할지"만 정합니다.
+# API 키는 코드에 쓰지 않고 저장소 Settings > Secrets and variables > Actions 에 등록합니다.
+#   NEIS_KEY (인증키) / ATPT_CODE (시도교육청 코드) / SCHOOL_CODE (학교 행정표준코드)
+name: 학교 데이터 갱신
+
+on:
+  schedule:
+    - cron: "0 21 * * *"      # UTC 21:00 = 한국시간 06:00 (매일)
+  workflow_dispatch:           # Actions 탭에서 수동 실행 가능
+
+permissions:
+  contents: write              # JSON 파일을 저장소에 커밋하기 위해 필요
+
+concurrency:
+  group: update-data           # 동시에 두 번 실행되어 서로 덮어쓰는 일을 방지
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: NEIS 자료를 받아 JSON으로 저장
+        run: node scripts/update-data.mjs
+        env:
+          NEIS_KEY: ${{ secrets.NEIS_KEY }}
+          ATPT_CODE: ${{ secrets.ATPT_CODE }}
+          SCHOOL_CODE: ${{ secrets.SCHOOL_CODE }}
+          GRADES: "1 2 3"      # ✏️ 학년 목록 (이 학교: 1~3학년)
+          CLASSES: "1 2 3"     # ✏️ 반 목록 (이 학교: 학년마다 1~3반)
+
+      # 위 단계에서 일부 항목이 실패해도, 성공한 자료는 저장되도록 항상 실행합니다.
+      - name: 변경된 자료 커밋
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in meal/data/meal.json schedule/data/schedule.json timetable/data/timetable.json; do
+            if [ -f "$f" ]; then git add "$f"; fi
+          done
+          git diff --cached --quiet || (git commit -m "학교 데이터 자동 갱신" && git push)
