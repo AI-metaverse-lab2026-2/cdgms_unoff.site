@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>급식 | [학교 이름] 학생 안내 누리집</title>
+<style>
+/* ===== 홈 화면(h-1.html)과 동일한 변수·공통 부품 (수정 시 홈과 함께 바꾸세요) ===== */
+:root{
+  --font:"Pretendard","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  --bg:#FAF6F6; --text:#2A2024; --sub:#6B5A60; --line:#E6D6DA; --soft:#F5EBED;
+  --main:#8A2D45; --main-dark:#6A2034; --accent:#FFF0C2;
+  --util-bg:#3A2A30; --hero-bg:linear-gradient(120deg,#6A2034,#9C3B55);
+  --radius:18px;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--font);font-size:1.05rem;line-height:1.7;color:var(--text);background:var(--bg)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
+.util{background:var(--util-bg);color:#fff;font-size:.85rem}
+.util .wrap{display:flex;justify-content:space-between;padding-top:6px;padding-bottom:6px}
+.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px}
+.emblem{width:44px;height:44px;border-radius:50%;background:var(--main);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700}
+.logo strong{display:block;font-size:1.15rem;line-height:1.25;color:var(--main-dark)}
+.logo small{color:var(--sub);font-size:.8rem}
+.menu-btn{font:inherit;padding:8px 14px;border:1px solid var(--main);background:#fff;color:var(--main-dark);border-radius:6px;font-weight:700}
+nav#menu{display:none;width:100%;flex-direction:column;padding-top:8px}
+nav#menu.open{display:flex}
+nav#menu a{padding:12px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--text);font-weight:700}
+nav#menu a.on{color:var(--main)}
+.card{background:#fff;border:1px solid var(--line);border-top:6px solid var(--main);border-radius:var(--radius);padding:20px}
+.card h2{margin:0 0 8px;font-size:1.3rem;color:var(--main-dark)}
+.card h3{margin:12px 0 4px;font-size:1.05rem}
+.btn{display:inline-block;margin-top:8px;padding:10px 22px;background:var(--main);color:#fff;border-radius:var(--radius);text-decoration:none;font-weight:700}
+.note{color:var(--sub);font-size:.95rem;margin:4px 0}
+ul.meal{margin:0;padding-left:1.2em}
+.allergy{font-size:.7em;color:var(--sub);margin-left:2px}
+footer{background:var(--util-bg);color:#fff;margin-top:20px;padding:20px 0 28px;font-size:.92rem}
+footer p{margin:4px 0;opacity:.9}
+a:focus-visible,button:focus-visible{outline:3px solid var(--main);outline-offset:2px}
+
+/* ===== 세션 페이지 공통 부품 (다른 세션 페이지도 같은 CSS 사용) ===== */
+.pagehead{background:var(--hero-bg);color:#fff;padding:24px 0 22px}   /* 페이지 제목 띠 */
+.crumb{font-size:.85rem;opacity:.9;margin:0}
+.pagehead h1{margin:2px 0 4px;font-size:1.6rem;line-height:1.35}
+.pagehead p{margin:0;max-width:36em}
+.nav-s a,.nav-s button{font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.page-main{padding-top:32px;padding-bottom:12px}                      /* 제목 띠와 본문 사이 여백(홈과 동일 32px) */
+.stack{display:grid;gap:16px}
+.week div{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
+.week b{min-width:5.5em;color:var(--main-dark)}
+
+/* ===== 급식 페이지 전용 ===== */
+.week .now{background:var(--accent);padding-left:8px;padding-right:8px;border-radius:8px}  /* 오늘 줄 강조 */
+.legend{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.92rem}
+.legend b{color:var(--main-dark);margin-right:2px}
+.state{margin:0;color:var(--sub)}
+
+/* ===== 배치: G 좌측 메뉴형 (모바일은 가로 알약 메뉴, 넓은 화면은 좌측 세로 메뉴) ===== */
+.side{display:none}
+[data-d=g] .layout{display:grid;gap:16px}
+[data-d=g] .side{display:flex;gap:8px;overflow-x:auto}
+[data-d=g] .side a{white-space:nowrap;padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--main-dark)}
+[data-d=g] .side a[aria-current=page]{background:var(--main);color:#fff;border-color:var(--main)}
+@media(min-width:800px){
+  .menu-btn{display:none}
+  nav#menu{display:flex;flex-direction:row;width:auto;padding:0;gap:2px}
+  nav#menu a{border:0;padding:8px 14px}
+  .pagehead{padding:36px 0 32px}.pagehead h1{font-size:2.1rem}
+  [data-d=g] .layout{grid-template-columns:200px 1fr;align-items:start}
+  [data-d=g] .side{flex-direction:column;position:sticky;top:84px}
+  [data-d=g] .side a{border-radius:var(--radius)}
+}
+</style>
+</head>
+<body>
+<div class="util"><div class="wrap"><span>학생이 만든 비공식 안내 누리집</span><span id="today"></span></div></div>
+<header class="top"><div class="wrap head">
+  <div class="logo"><span class="emblem">교표</span><div><strong>[학교 이름]</strong><small>학생 안내 누리집</small></div></div>
+  <button class="menu-btn" aria-expanded="false" aria-controls="menu">메뉴</button>
+  <!-- ✏️ 다른 페이지를 만들면 "#"을 실제 폴더 주소(예: ../school/)로 바꾸세요. 폴더 안의 페이지이므로 홈은 ../ 입니다 -->
+  <nav id="menu" aria-label="주요 메뉴"><a href="../">홈</a><a href="#">학교 소개</a><a href="#">IB 소개</a><a href="#">학교 문서</a><a class="on" href="./" aria-current="page">급식</a><a href="../timetable/">시간표</a></nav>
+</div></header>
+
+<div id="page" data-d="g">
+  <section class="pagehead"><div class="wrap">
+    <p class="crumb">홈 › 급식</p><h1>급식</h1><p>오늘의 급식과 이번 주 식단을 확인합니다.</p>
+  </div></section>
+  <main class="wrap page-main">
+    <div class="layout">
+      <!-- ✏️ 학사일정 등 다른 페이지가 생기면 <a href="../폴더이름/">이름</a> 을 이 안에 추가하세요 -->
+      <nav class="side nav-s" id="side" aria-label="세션 메뉴"><a href="./" aria-current="page">급식</a><a href="../timetable/">시간표</a></nav>
+      <div>
+        <div class="stack" id="body" aria-live="polite"><section class="card"><h2>급식</h2><p class="state">급식 정보를 불러오는 중입니다…</p></section></div>
+      </div>
+    </div>
+  </main>
+</div>
+<footer><div class="wrap"><p>이 누리집은 학생이 만든 비공식 안내이며, 정확한 내용은 학교 공식 누리집에서 확인해 주세요.</p><p>자료 출처: NEIS 교육정보 개방 포털</p></div></footer>
+
+<script>
+/* ============================================================
+   급식 페이지 스크립트 (순수 JS, 빌드 불필요)
+   - 자료: meal/data/meal.json (GitHub Actions가 매일 갱신)
+   - 이 파일은 저장소의 meal/index.html 이고, JSON은 같은 폴더의 data/meal.json 입니다.
+   ============================================================ */
+const DATA_URL = "data/meal.json";               // 이 페이지(meal/) 기준 상대경로. 파일 위치를 바꾸면 함께 수정
+const MEAL_ORDER = ["조식", "중식", "석식"];     // 한 날에 여러 끼니가 있을 때 표시 순서
+const WEEK = ["일", "월", "화", "수", "목", "금", "토"];
+
+// 알레르기 번호 → 이름 (NEIS 안내 기준. 사용 전 NEIS 가이드와 대조해 확인하세요)
+const ALLERGY = {
+  1: "난류", 2: "우유", 3: "메밀", 4: "땅콩", 5: "대두", 6: "밀",
+  7: "고등어", 8: "게", 9: "새우", 10: "돼지고기", 11: "복숭아",
+  12: "토마토", 13: "아황산류", 14: "호두", 15: "닭고기", 16: "쇠고기",
+  17: "오징어", 18: "조개류", 19: "잣"
+};
+
+const $ = (q) => document.querySelector(q);
+
+// 외부 자료를 화면에 넣기 전에 특수문자를 안전하게 바꾼다
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+// 카드 한 장의 HTML (홈·다른 세션 페이지와 같은 모양)
+const card = (title, inner) => `<section class="card"><h2>${title}</h2>${inner}</section>`;
+
+/* ---------- 날짜 도구: 접속한 기기의 시간대와 상관없이 한국시간 기준 ---------- */
+function todayKST() {
+  const [y, m, d] = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d));
+}
+const addDays = (dt, n) => new Date(dt.getTime() + n * 86400000);
+const ymd = (dt) => dt.getUTCFullYear() + String(dt.getUTCMonth() + 1).padStart(2, "0") + String(dt.getUTCDate()).padStart(2, "0");
+const label = (dt) => `${dt.getUTCMonth() + 1}.${dt.getUTCDate()}(${WEEK[dt.getUTCDay()]})`;
+
+/* ---------- 메뉴 한 줄 분해: "된장국 (5.6.9)" → 이름 + 알레르기 번호 ---------- */
+function parseDish(raw) {
+  const m = String(raw).match(/^(.*?)\s*\(([\d.]+)\)\s*$/);   // 끝에 붙은 (숫자.숫자) 만 번호로 인식
+  return m ? { name: m[1].trim(), nums: m[2] } : { name: String(raw).trim(), nums: "" };
+}
+const dishHtml = (raw) => {
+  const d = parseDish(raw);
+  return `<li>${esc(d.name)}${d.nums ? `<sup class="allergy">${esc(d.nums)}</sup>` : ""}</li>`;
+};
+
+/* ---------- 카드 만들기 ---------- */
+function todayCard(meals, today) {
+  const list = meals
+    .filter((x) => x.date === ymd(today))
+    .sort((a, b) => (MEAL_ORDER.indexOf(a.type) + 99) % 99 - (MEAL_ORDER.indexOf(b.type) + 99) % 99);
+  if (!list.length) {
+    return card("오늘의 급식", `<p class="note">오늘은 제공되는 급식 정보가 없습니다. 주말, 방학, 휴업일에는 급식이 없을 수 있습니다.</p>`);
+  }
+  const inner = list.map((x) =>
+    `<h3>${esc(x.type)}${x.calories ? ` (${esc(x.calories)})` : ""}</h3><ul class="meal">${x.menu.map(dishHtml).join("")}</ul>`
+  ).join("");
+  return card("오늘의 급식", inner + `<p class="note">메뉴 옆 숫자는 알레르기 유발 식품 번호입니다. 번호의 뜻은 아래 안내를 확인하세요.</p>`);
+}
+
+function weekCard(meals, today) {
+  const dow = today.getUTCDay();                                    // 0=일 ... 6=토
+  const weekend = dow === 0 || dow === 6;
+  const start = weekend ? addDays(today, dow === 0 ? 1 : 2) : addDays(today, -(dow - 1));   // 주말이면 다음 주 월요일부터
+  const rows = [0, 1, 2, 3, 4].map((i) => {
+    const day = addDays(start, i);
+    const ofDay = meals.filter((x) => x.date === ymd(day));
+    const lunch = ofDay.find((x) => x.type === "중식") || ofDay[0];  // 중식을 우선 보여주고, 없으면 있는 끼니를 표시
+    const text = lunch ? lunch.menu.map((r) => esc(parseDish(r).name)).join(", ") : "급식 정보 없음";
+    return `<div${ymd(day) === ymd(today) ? ' class="now"' : ""}><b>${label(day)}</b><span>${text}</span></div>`;
+  }).join("");
+  return card(weekend ? "다음 주 식단" : "이번 주 식단", `<div class="week">${rows}</div><p class="note">중식 기준이며, 알레르기 번호는 오늘의 급식에서 확인할 수 있습니다.</p>`);
+}
+
+function legendCard() {
+  const items = Object.keys(ALLERGY).map((n) => `<li><b>${n}</b>${ALLERGY[n]}</li>`).join("");
+  return card("알레르기 번호 안내", `<ul class="legend">${items}</ul><p class="note">학교 공식 안내와 다를 때는 학교 안내를 따라 주세요.</p>`);
+}
+
+function updatedNote(data) {
+  if (data.sample) return `<p class="note">현재 화면은 예시 자료입니다. 자동 갱신이 실행되면 실제 급식이 표시됩니다.</p>`;
+  const t = new Date(data.updated);
+  if (isNaN(t)) return "";
+  const when = t.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
+  const old = Date.now() - t.getTime() > 3 * 86400000;              // 3일 넘게 갱신이 없으면 경고
+  return `<p class="note">자료 갱신: ${esc(when)} 기준${old ? " (갱신된 지 3일이 넘었습니다. 최신 정보가 아닐 수 있습니다.)" : ""}</p>`;
+}
+
+/* ---------- 실행 ---------- */
+async function init() {
+  const today = todayKST();
+  $("#today").textContent = `${today.getUTCFullYear()}. ${today.getUTCMonth() + 1}. ${today.getUTCDate()}.(${WEEK[today.getUTCDay()]})`;
+  try {
+    const res = await fetch(DATA_URL, { cache: "no-cache" });
+    if (!res.ok) throw new Error("자료 파일을 찾을 수 없습니다 (HTTP " + res.status + ")");
+    const data = await res.json();
+    if (!Array.isArray(data.meals)) throw new Error("자료 형식이 올바르지 않습니다 (meals 항목 없음)");
+    $("#body").innerHTML = todayCard(data.meals, today) + weekCard(data.meals, today) + legendCard() + updatedNote(data);
+  } catch (e) {
+    console.error("[급식 불러오기 실패]", e);                        // 개발자 도구(F12) 콘솔에서 원인 확인
+    $("#body").innerHTML = card("급식",
+      `<p class="state">급식 정보를 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p>` +
+      `<p class="note">누리집 관리자 확인용: ${esc(e.message)}</p>`);
+  }
+}
+init();
+
+// 모바일 메뉴 버튼
+const mb = $(".menu-btn");
+mb.onclick = () => mb.setAttribute("aria-expanded", $("#menu").classList.toggle("open"));
+</script>
+</body>
+</html>
