@@ -14,17 +14,18 @@
   --radius:18px;
 }
 *{box-sizing:border-box}
+[hidden]{display:none!important}                 /* hidden 속성이 항상 우선하도록 */
 body{margin:0;font-family:var(--font);font-size:1.05rem;line-height:1.7;color:var(--text);background:var(--bg)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
 .util{background:var(--util-bg);color:#fff;font-size:.85rem}
-.util .wrap{display:flex;justify-content:space-between;padding-top:6px;padding-bottom:6px}
+.util .wrap{display:flex;justify-content:space-between;gap:8px;padding-top:6px;padding-bottom:6px}
 .top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
 .emblem{width:44px;height:44px;border-radius:50%;background:var(--main);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700}
 .logo strong{display:block;font-size:1.15rem;line-height:1.25;color:var(--main-dark)}
 .logo small{color:var(--sub);font-size:.8rem}
-.menu-btn{font:inherit;padding:8px 14px;border:1px solid var(--main);background:#fff;color:var(--main-dark);border-radius:6px;font-weight:700}
+.menu-btn{font:inherit;padding:8px 14px;border:1px solid var(--main);background:#fff;color:var(--main-dark);border-radius:6px;font-weight:700;cursor:pointer}
 nav#menu{display:none;width:100%;flex-direction:column;padding-top:8px}
 nav#menu.open{display:flex}
 nav#menu a{padding:12px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--text);font-weight:700}
@@ -96,7 +97,7 @@ ul.ev li{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1
     </div>
   </main>
 </div>
-<footer><div class="wrap"><p>이 누리집은 학생이 만든 비공식 안내이며, 정확한 내용은 학교 공식 누리집에서 확인해 주세요.</p><p>자료 출처: NEIS 교육정보 개방 포털</p></div></footer>
+<footer><div class="wrap" id="footer"></div></footer>
 
 <script>
 /* ============================================================
@@ -137,19 +138,25 @@ function mergeEvents(list) {
   return out;
 }
 
+/* ---------- 푸터: 홈과 같은 형식 (안내 문구 / 데이터 출처 / 최종 갱신 시각) ---------- */
+function renderFooter(data) {
+  const f = $("#footer");
+  const line = (t) => { const p = document.createElement("p"); p.textContent = t; f.appendChild(p); };
+  line("학생이 만든 비공식 서비스이며 학교 공식 홈페이지를 대체하지 않습니다.");
+  line("데이터 출처: " + (data ? "NEIS 교육정보 개방 포털" : "확인 중"));
+  let when = "확인 중";
+  if (data && data.updated) {
+    const t = new Date(data.updated);
+    if (!isNaN(t)) when = t.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", dateStyle: "medium", timeStyle: "short" });
+  }
+  line("최종 갱신: " + when);
+  if (data && data.sample) line("현재 화면은 예시 자료입니다. 자동 갱신이 실행되면 실제 자료로 바뀝니다.");   // 예시 자료일 때만 표시
+}
+
 function itemHtml(e) {
   const d = parseYmd(e.start), isNow = e.start <= ymd(t0) && e.end >= ymd(t0);
   const range = e.end !== e.start ? `<span class="range">${md(d)} ~ ${md(parseYmd(e.end))}</span>` : "";
   return `<li><span class="badge${isNow ? " today" : ""}"><small>${d.getUTCMonth() + 1}월</small><b>${d.getUTCDate()}</b><small>${WEEK[d.getUTCDay()]}</small></span><span>${esc(e.event)}${range}</span></li>`;
-}
-
-function updatedNote(data) {
-  if (data.sample) return `<p class="note">현재 화면은 예시 자료입니다. 자동 갱신이 실행되면 실제 학사일정이 표시됩니다.</p>`;
-  const t = new Date(data.updated);
-  if (isNaN(t)) return "";
-  const when = t.toLocaleString("ko-KR", { timeZone: "Asia/Seoul", year: "numeric", month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit", hour12: false });
-  const old = Date.now() - t.getTime() > 3 * 86400000;             // 3일 넘게 갱신이 없으면 경고
-  return `<p class="note">자료 갱신: ${esc(when)} 기준${old ? " (갱신된 지 3일이 넘었습니다. 최신 정보가 아닐 수 있습니다.)" : ""}</p>`;
 }
 
 async function init() {
@@ -160,17 +167,19 @@ async function init() {
     if (!Array.isArray(data.schedule)) throw new Error("자료 형식이 올바르지 않습니다 (schedule 항목 없음)");
     const sorted = data.schedule.slice().sort((a, b) => a.date.localeCompare(b.date));
     const upcoming = mergeEvents(sorted).filter((e) => e.end >= ymd(t0));   // 지난 행사는 빼고 앞으로 남은 것만
+    renderFooter(data);
     if (!upcoming.length) {
-      $("#body").innerHTML = card("학사일정", `<p class="note">예정된 학사일정이 없습니다.</p>`) + updatedNote(data);
+      $("#body").innerHTML = card("학사일정", `<p class="note">예정된 학사일정이 없습니다.</p>`);
       return;
     }
     const months = {};                                              // 시작 달별로 묶기
     upcoming.forEach((e) => { (months[e.start.slice(0, 6)] = months[e.start.slice(0, 6)] || []).push(e); });
     $("#body").innerHTML = Object.keys(months).sort().map((k) =>
       card(`${k.slice(0, 4)}년 ${+k.slice(4)}월`, `<ul class="ev">${months[k].map(itemHtml).join("")}</ul>`)
-    ).join("") + updatedNote(data);
+    ).join("");
   } catch (e) {
     console.error("[학사일정 불러오기 실패]", e);                    // 개발자 도구(F12) 콘솔에서 원인 확인
+    renderFooter(null);
     $("#body").innerHTML = card("학사일정",
       `<p class="state">학사일정을 불러오지 못했습니다. 잠시 후 다시 시도해 주세요.</p><p class="note">누리집 관리자 확인용: ${esc(e.message)}</p>`);
   }
