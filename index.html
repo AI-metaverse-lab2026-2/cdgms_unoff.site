@@ -15,28 +15,30 @@
 }
 /* ===== 공통 레이아웃 (모바일 우선) ===== */
 *{box-sizing:border-box}
+[hidden]{display:none!important}                 /* hidden 속성이 항상 우선하도록 */
 body{margin:0;font-family:var(--font);font-size:1.05rem;line-height:1.7;color:var(--text);background:var(--bg)}
 .wrap{max-width:1040px;margin:0 auto;padding:0 16px}
 .util{background:var(--util-bg);color:#fff;font-size:.85rem}
 .util .wrap{display:flex;justify-content:space-between;gap:8px;padding-top:6px;padding-bottom:6px}
 .top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
 .head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
-.logo{display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
 .emblem{width:44px;height:44px;border-radius:50%;background:var(--main);color:#fff;display:grid;place-items:center;font-size:.8rem;font-weight:700}
 .logo strong{display:block;font-size:1.15rem;line-height:1.25;color:var(--main-dark)}
 .logo small{color:var(--sub);font-size:.8rem}
-.menu-btn{font:inherit;padding:8px 14px;border:1px solid var(--main);background:#fff;color:var(--main-dark);border-radius:6px;font-weight:700}
+.menu-btn{font:inherit;padding:8px 14px;border:1px solid var(--main);background:#fff;color:var(--main-dark);border-radius:6px;font-weight:700;cursor:pointer}
 nav{display:none;width:100%;flex-direction:column;padding-top:8px}
 nav.open{display:flex}
 nav a{padding:12px 4px;border-top:1px solid var(--line);text-decoration:none;color:var(--text);font-weight:700}
 nav a.on{color:var(--main)}
 /* 배너(자동으로 넘어가는 슬라이드) */
-.banner{position:relative;height:250px;overflow:hidden;background:var(--hero-bg);color:#fff}
+.banner{position:relative;height:280px;overflow:hidden;background:var(--hero-bg);color:#fff}
 .slide{position:absolute;inset:0;display:flex;align-items:flex-end;background-size:cover;background-position:center;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
 .slide.on{opacity:1;visibility:visible;transition-delay:0s}
 .slide .wrap{width:100%;padding-bottom:52px}
 .s-title{margin:0 0 6px;font-size:1.5rem;font-weight:800;line-height:1.35}
 .slide p{margin:0;max-width:34em}
+.slide .btn{margin-top:8px;padding:6px 16px;background:#fff;color:var(--main-dark)}   /* 배너 안 바로가기 버튼 */
 .b-ctl{position:absolute;left:0;right:0;bottom:10px;display:flex;justify-content:center;align-items:center;gap:6px}
 .b-ctl button,.b-arrow{font:inherit;color:#fff;background:rgba(0,0,0,.45);border:0;border-radius:999px;cursor:pointer}
 .b-ctl button{min-width:32px;height:32px}
@@ -52,6 +54,7 @@ main{display:grid;gap:16px;padding-top:20px;padding-bottom:12px}
 .card h2{margin:0 0 8px;font-size:1.3rem;color:var(--main-dark)}
 .card h3{margin:12px 0 4px;font-size:1.05rem}
 .btn{display:inline-block;margin-top:8px;padding:10px 22px;background:var(--main);color:#fff;border-radius:var(--radius);text-decoration:none;font-weight:700}
+.more{margin-top:14px}                           /* 카드 아래 "더 보기" 버튼 */
 .shortcuts{display:grid;gap:16px}
 .shortcuts a.card{text-decoration:none;color:inherit;display:block}
 .info{display:grid;gap:16px}
@@ -61,6 +64,7 @@ ul.meal,ul.events{margin:0;padding-left:1.2em}
 ul.events{list-style:none;padding:0}
 ul.events li{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)}
 .date{min-width:5.5em;font-weight:700;color:var(--main-dark)}
+.range{display:block;color:var(--sub);font-size:.9rem}
 .allergy{font-size:.7em;color:var(--sub);margin-left:2px}
 .pick{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 select{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid var(--main);background:#fff;color:var(--text)}
@@ -68,7 +72,9 @@ select{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid var(--ma
 table{width:100%;border-collapse:collapse;text-align:center;min-width:320px}
 th,td{padding:8px 2px;border:1px solid var(--line)}
 th{background:var(--soft)}
+th small{display:block;font-weight:400;font-size:.75rem;color:var(--sub)}
 th.today,td.today{background:var(--accent);font-weight:700}
+th.today small{color:var(--text)}
 footer{background:var(--util-bg);color:#fff;margin-top:20px;padding:20px 0 28px;font-size:.92rem}
 footer p{margin:4px 0;opacity:.9}
 a:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--main);outline-offset:2px}
@@ -104,7 +110,7 @@ select{border-radius:10px}
 <body>
 <div class="util"><div class="wrap"><span>학생이 만든 비공식 안내 누리집</span><span id="today"></span></div></div>
 <header class="top"><div class="wrap head">
-  <div class="logo"><span class="emblem">교표</span><div><strong id="brand"></strong><small>학생 안내 누리집</small></div></div>
+  <a class="logo" href="./" aria-label="홈으로 이동"><span class="emblem">교표</span><div><strong id="brand"></strong><small>학생 안내 누리집</small></div></a>
   <button class="menu-btn" aria-expanded="false" aria-controls="menu">메뉴</button>
   <nav id="menu" aria-label="주요 메뉴"></nav>
 </div></header>
@@ -123,70 +129,83 @@ select{border-radius:10px}
   <!-- 급식 · 학사일정 · 시간표 -->
   <div class="info" id="info">
     <div class="tabs" id="tabs" role="tablist"></div>
-    <section class="card" id="meal"><h2></h2><div class="body">불러오는 중입니다.</div></section>
-    <section class="card" id="schedule"><h2></h2><div class="body">불러오는 중입니다.</div></section>
+    <section class="card" id="meal"><h2></h2><div class="body">불러오는 중입니다.</div><a class="btn more" href="#"></a></section>
+    <section class="card" id="schedule"><h2></h2><div class="body">불러오는 중입니다.</div><a class="btn more" href="#"></a></section>
     <section class="card" id="timetable">
       <h2></h2><p class="note hint"></p>
       <div class="pick"><select id="grade" aria-label="학년"></select><select id="klass" aria-label="반"></select></div>
+      <p class="note" id="ttWeek"></p>
       <div class="scroll" id="ttBody"></div>
+      <a class="btn more" href="#"></a>
     </section>
   </div>
 </main>
 <footer><div class="wrap" id="footer"></div></footer>
 <script>
 /* =====================================================
-   ✏️ 글 수정은 여기만! 페이지에 나오는 문구를 모아둔 곳입니다.
+   ✏️ 글 수정은 여기만! 페이지에 나오는 문구와 버튼이 향할 주소를 모아둔 곳입니다.
+   (href 는 이 파일(index.html)이 저장소 최상위에 있다는 기준의 주소입니다)
    ===================================================== */
 const SITE = {
   schoolName: "[학교 이름]",
   banner: {
     interval: 4000,   // 자동으로 넘어가는 간격 (밀리초, 4000 = 4초)
-    slides: [         // image: 사진 파일 경로 (파일이 없으면 색 배경으로 표시됨)
+    slides: [         // image: 사진 파일 경로 (파일이 없으면 색 배경으로 표시됨) / button·href: 배너 안 바로가기 버튼
       { image: "images/banner-1.jpg", title: "[학교 이름] 학생 안내",
-        text: "신입생과 재학생이 학교 생활에 필요한 정보를 쉽게 찾을 수 있도록 학생들이 직접 만든 안내 누리집입니다." },
+        text: "신입생과 재학생이 학교 생활에 필요한 정보를 쉽게 찾을 수 있도록 학생들이 직접 만든 안내 누리집입니다.",
+        button: "학교 소개 보기", href: "school/" },
       { image: "images/banner-2.jpg", title: "질문하며 배우는 IB 교육",
-        text: "스스로 질문하고 탐구하는 IB 수업이 [학교 이름]에서 어떻게 이루어지는지 안내합니다." },
+        text: "스스로 질문하고 탐구하는 IB 수업이 [학교 이름]에서 어떻게 이루어지는지 안내합니다.",
+        button: "IB 소개 보기", href: "ib/" },
       { image: "images/banner-3.jpg", title: "오늘 급식과 시간표를 한곳에서",
-        text: "급식, 학사일정, 시간표를 매일 자동으로 갱신하여 보여드립니다." }
+        text: "급식, 학사일정, 시간표를 매일 자동으로 갱신하여 보여드립니다.",
+        button: "오늘의 급식 보기", href: "meal/" }
     ]
   },
   menu: [
-    { label: "홈", href: "#" },
-    { label: "학교 소개", href: "#" },
-    { label: "IB 소개", href: "#" },
-    { label: "학교 문서", href: "#" },
-    { label: "급식", href: "#meal" },
-    { label: "시간표", href: "#timetable" }
+    { label: "홈", href: "./" },
+    { label: "학교 소개", href: "school/" },
+    { label: "IB 소개", href: "ib/" },
+    { label: "학교 문서", href: "docs/" },
+    { label: "급식", href: "meal/" },
+    { label: "학사일정", href: "schedule/" },
+    { label: "시간표", href: "timetable/" }
   ],
   ib: {
     title: "IB 교육 안내",
     text: "IB(International Baccalaureate)는 학생이 스스로 질문하고 탐구하며, 배운 내용을 삶과 연결하도록 돕는 국제 교육과정입니다. [학교 이름]의 IB 수업이 어떻게 운영되는지 쉽게 안내합니다.",
-    button: "자세히 보기", href: "#"
+    button: "IB 교육 자세히 보기", href: "ib/"
   },
   shortcuts: [
-    { title: "학교 소개", text: "[학교 이름]의 교육 목표와 학교 생활을 소개합니다.", href: "#" },
-    { title: "학교 문서", text: "가정통신문과 학교 규정을 한곳에서 확인할 수 있습니다.", href: "#" }
+    { title: "학교 소개", text: "[학교 이름]의 교육 목표와 학교 생활을 소개합니다.", href: "school/" },
+    { title: "학교 문서", text: "가정통신문과 학교 규정을 한곳에서 확인할 수 있습니다.", href: "docs/" }
   ],
   meal: {
-    title: "오늘의 급식", file: "data/meal.json",
+    title: "오늘의 급식", file: "meal/data/meal.json",
+    order: ["조식", "중식", "석식"],   // 하루에 여러 끼니가 있을 때 보여줄 순서
     empty: "오늘은 등록된 급식 정보가 없습니다. 휴일이거나 아직 등록 전일 수 있습니다.",
     error: "급식 정보를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.",
-    allergyNote: "메뉴 옆 숫자는 알레르기 유발 식품 번호입니다.",
-    labels: { breakfast: "조식", lunch: "중식", dinner: "석식" }
+    allergyNote: "메뉴 옆 숫자는 알레르기 유발 식품 번호입니다. 번호의 뜻은 급식 페이지에서 확인하세요.",
+    more: "이번 주 식단 보기", href: "meal/"
   },
   schedule: {
-    title: "학사일정", file: "data/schedule.json", max: 6,
+    title: "학사일정", file: "schedule/data/schedule.json", max: 6,
     empty: "예정된 학사일정이 없습니다.",
-    error: "학사일정을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요."
+    error: "학사일정을 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.",
+    more: "전체 학사일정 보기", href: "schedule/"
   },
   timetable: {
-    title: "시간표", file: "data/timetable.json",
-    hint: "학년과 반을 선택하면 시간표가 표시됩니다. 선택한 내용은 이 기기에 저장됩니다.",
-    error: "시간표를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요."
+    title: "시간표", file: "timetable/data/timetable.json",
+    hint: "학년과 반을 선택하면 이번 주 시간표가 표시됩니다. 선택한 내용은 이 기기에 저장됩니다.",
+    empty: "이번 주 시간표 정보가 없습니다. 방학이거나 아직 등록되지 않았을 수 있습니다.",
+    error: "시간표를 불러오지 못했습니다. 잠시 후 다시 확인해 주세요.",
+    more: "날짜별 시간표 보기", href: "timetable/"
   },
   footer: {
     notice: "학생이 만든 비공식 서비스이며 학교 공식 홈페이지를 대체하지 않습니다.",
-    sourceLabel: "데이터 출처", updatedLabel: "최종 갱신", none: "확인 중"
+    sourceLabel: "데이터 출처", source: "NEIS 교육정보 개방 포털",
+    updatedLabel: "최종 갱신", none: "확인 중",
+    sample: "일부 화면은 예시 자료입니다. 자동 갱신이 실행되면 실제 자료로 바뀝니다."
   }
 };
 
@@ -196,7 +215,8 @@ const SITE = {
 const $ = (sel) => document.querySelector(sel);
 const DAYS = ["일", "월", "화", "수", "목", "금", "토"];
 const PANELS = ["meal", "schedule", "timetable"];
-const loaded = {};  // 불러온 JSON의 출처·갱신 시각을 모아 푸터에 표시
+const SAVE_KEY = "timetable-class";   // 시간표 페이지와 같은 이름: 한쪽에서 고른 학년·반이 다른 쪽에도 적용됨
+const loaded = {};  // 불러온 JSON의 갱신 시각을 모아 푸터에 표시
 
 // localStorage가 막힌 환경에서도 오류가 나지 않게 감싼 함수
 function saveChoice(key, value) { try { localStorage.setItem(key, value); } catch (e) {} }
@@ -209,11 +229,15 @@ async function loadJson(file) {
   return res.json();
 }
 
-// 오늘 날짜를 "2026-12-04" 형태로 만들기
-function todayStr() {
-  const d = new Date();
-  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+/* ---------- 날짜 도구: 접속한 기기의 시간대와 상관없이 한국시간 기준 ---------- */
+function todayKST() {
+  const [y, m, d] = new Date().toLocaleDateString("sv-SE", { timeZone: "Asia/Seoul" }).split("-").map(Number);
+  return new Date(Date.UTC(y, m - 1, d));
 }
+const addDays = (d, n) => new Date(d.getTime() + n * 86400000);
+const ymd = (d) => d.getUTCFullYear() + String(d.getUTCMonth() + 1).padStart(2, "0") + String(d.getUTCDate()).padStart(2, "0");
+const parseYmd = (s) => new Date(Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8)));
+const md = (d) => (d.getUTCMonth() + 1) + "." + d.getUTCDate();
 
 // 글 요소 만들기 도우미
 function el(tag, text, cls) {
@@ -223,7 +247,7 @@ function el(tag, text, cls) {
   return e;
 }
 
-// 탭 전환 (시안 C에서만 보임. 다른 시안은 CSS로 모두 펼쳐 보여줌)
+// 탭 전환
 function showTab(id) {
   $("#info").dataset.tab = id;
   document.querySelectorAll("#tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.id === id));
@@ -252,6 +276,11 @@ function renderBanner() {
     d.style.backgroundImage = "linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)), url('" + s.image + "'), var(--hero-bg)";
     const wrap = el("div", "", "wrap");
     wrap.append(el("div", s.title, "s-title"), el("p", s.text));
+    if (s.button && s.href) {                       // 배너 안 바로가기 버튼 (숨겨진 슬라이드에서는 키보드로 닿지 않음)
+      const a = el("a", s.button, "btn");
+      a.href = s.href;
+      wrap.appendChild(a);
+    }
     d.appendChild(wrap);
     $("#slides").appendChild(d);
     const dot = el("button", "");
@@ -286,19 +315,16 @@ function renderBanner() {
 
 /* ---------- 고정 문구 채우기 ---------- */
 function renderStatic() {
-  const now = new Date();
+  const t = todayKST();
   document.title = SITE.schoolName + " 학생 안내 (비공식)";
-  $("#today").textContent = now.getFullYear() + ". " + (now.getMonth() + 1) + ". " + now.getDate() + ".(" + DAYS[now.getDay()] + ")";
+  $("#today").textContent = t.getUTCFullYear() + ". " + (t.getUTCMonth() + 1) + ". " + t.getUTCDate() + ".(" + DAYS[t.getUTCDay()] + ")";
   $("#brand").textContent = SITE.schoolName;
   renderBanner();
   SITE.menu.forEach((m, i) => {
     const a = el("a", m.label, i === 0 ? "on" : "");
     a.href = m.href;
-    a.addEventListener("click", () => {
-      const id = m.href.slice(1);
-      if (PANELS.includes(id)) showTab(id);
-      $("#menu").classList.remove("open");
-    });
+    if (i === 0) a.setAttribute("aria-current", "page");
+    a.addEventListener("click", () => $("#menu").classList.remove("open"));
     $("#menu").appendChild(a);
   });
   const btn = $(".menu-btn");
@@ -315,6 +341,9 @@ function renderStatic() {
   });
   PANELS.forEach((id) => {
     $("#" + id + " h2").textContent = SITE[id].title;
+    const more = $("#" + id + " .more");              // 카드 아래 "더 보기" 버튼
+    more.textContent = SITE[id].more;
+    more.href = SITE[id].href;
     const b = el("button", SITE[id].title);
     b.dataset.id = id; b.setAttribute("role", "tab");
     b.addEventListener("click", () => showTab(id));
@@ -325,11 +354,17 @@ function renderStatic() {
 }
 
 /* ---------- 오늘의 급식 ---------- */
-function mealBlock(label, m) {
+// "된장국 (5.6.9)" → 메뉴 이름 + 알레르기 번호
+function parseDish(raw) {
+  const m = String(raw).match(/^(.*?)\s*\(([\d.]+)\)\s*$/);
+  return m ? { name: m[1].trim(), allergy: m[2] } : { name: String(raw).trim(), allergy: "" };
+}
+
+function mealBlock(m) {
   const box = el("div");
-  box.appendChild(el("h3", label + (m.kcal ? " (" + m.kcal + ")" : "")));
+  box.appendChild(el("h3", m.type + (m.calories ? " (" + m.calories + ")" : "")));
   const ul = el("ul", "", "meal");
-  m.menu.forEach((it) => {
+  (m.menu || []).map(parseDish).forEach((it) => {
     const li = el("li", it.name);
     if (it.allergy) li.appendChild(el("sup", it.allergy, "allergy"));
     ul.appendChild(li);
@@ -342,43 +377,64 @@ async function renderMeal() {
   const box = $("#meal .body");
   try {
     const data = await loadJson(SITE.meal.file);
+    if (!Array.isArray(data.meals)) throw new Error("meals 항목 없음");
     loaded.meal = data;
-    const today = (data.meals || {})[todayStr()];
+    const rank = (t) => { const i = SITE.meal.order.indexOf(t); return i < 0 ? 99 : i; };
+    const list = data.meals.filter((m) => m.date === ymd(todayKST())).sort((a, b) => rank(a.type) - rank(b.type));
     box.textContent = "";
-    const kinds = Object.keys(SITE.meal.labels).filter((k) => today && today[k]);
-    if (!kinds.length) { box.appendChild(el("p", SITE.meal.empty, "note")); return; }
-    kinds.forEach((k) => box.appendChild(mealBlock(SITE.meal.labels[k], today[k])));
+    if (!list.length) { box.appendChild(el("p", SITE.meal.empty, "note")); return; }
+    list.forEach((m) => box.appendChild(mealBlock(m)));
     box.appendChild(el("p", SITE.meal.allergyNote, "note"));
   } catch (e) {
+    console.error("[급식 불러오기 실패]", e);
     box.textContent = SITE.meal.error;
   }
 }
 
 /* ---------- 학사일정 ---------- */
+// 며칠에 걸친 행사가 날짜마다 따로 오더라도 하나로 합침 (금요일 다음 월요일도 이어진 것으로 봄)
+function isNext(a, b) {
+  const gap = (parseYmd(b) - parseYmd(a)) / 86400000;
+  return gap <= 1 || (gap === 3 && parseYmd(a).getUTCDay() === 5);
+}
+function mergeEvents(list) {
+  const out = [];
+  list.forEach((e) => {
+    const last = out[out.length - 1];
+    if (last && last.event === e.event && isNext(last.end, e.date)) last.end = e.date;
+    else out.push({ start: e.date, end: e.date, event: e.event });
+  });
+  return out;
+}
+
 async function renderSchedule() {
   const box = $("#schedule .body");
   try {
     const data = await loadJson(SITE.schedule.file);
+    if (!Array.isArray(data.schedule)) throw new Error("schedule 항목 없음");
     loaded.schedule = data;
-    const t = todayStr();
-    const list = (data.events || []).filter((e) => e.date >= t)
-      .sort((a, b) => a.date.localeCompare(b.date)).slice(0, SITE.schedule.max);
+    const t = ymd(todayKST());
+    const sorted = data.schedule.slice().sort((a, b) => a.date.localeCompare(b.date));
+    const list = mergeEvents(sorted).filter((e) => e.end >= t).slice(0, SITE.schedule.max);   // 지난 행사는 빼고 앞으로 남은 것만
     box.textContent = "";
     if (!list.length) { box.appendChild(el("p", SITE.schedule.empty, "note")); return; }
     const ul = el("ul", "", "events");
     list.forEach((e) => {
-      const d = new Date(e.date + "T00:00:00");
+      const d = parseYmd(e.start);
       const li = document.createElement("li");
-      li.append(el("span", (d.getMonth() + 1) + "." + d.getDate() + "(" + DAYS[d.getDay()] + ")", "date"), el("span", e.name));
+      const what = el("span", e.event);
+      if (e.end !== e.start) what.appendChild(el("span", md(d) + " ~ " + md(parseYmd(e.end)), "range"));
+      li.append(el("span", md(d) + "(" + DAYS[d.getUTCDay()] + ")", "date"), what);
       ul.appendChild(li);
     });
     box.appendChild(ul);
   } catch (e) {
+    console.error("[학사일정 불러오기 실패]", e);
     box.textContent = SITE.schedule.error;
   }
 }
 
-/* ---------- 시간표 ---------- */
+/* ---------- 시간표 (이번 주, 주말이면 다음 주) ---------- */
 let TT = null;  // 불러온 시간표 데이터
 
 function fillSelect(select, values, suffix, selected) {
@@ -392,32 +448,52 @@ function fillSelect(select, values, suffix, selected) {
 }
 
 // "1-1" 같은 키에서 학년 / 반 목록 뽑기
-function gradesOf() { return [...new Set(Object.keys(TT.classes).map((k) => k.split("-")[0]))]; }
-function klassesOf(g) { return Object.keys(TT.classes).filter((k) => k.startsWith(g + "-")).map((k) => k.split("-")[1]); }
+const byNumber = (a, b) => a - b;
+function gradesOf() { return [...new Set(Object.keys(TT.classes).map((k) => k.split("-")[0]))].sort(byNumber); }
+function klassesOf(g) { return Object.keys(TT.classes).filter((k) => k.startsWith(g + "-")).map((k) => k.split("-")[1]).sort(byNumber); }
+
+function weekDays() {                                              // 보여줄 주의 월~금
+  const t = todayKST(), dow = t.getUTCDay();
+  const mon = dow === 0 || dow === 6 ? addDays(t, dow === 0 ? 1 : 2) : addDays(t, -(dow - 1));
+  return [0, 1, 2, 3, 4].map((i) => addDays(mon, i));
+}
 
 function drawTable() {
   const key = $("#grade").value + "-" + $("#klass").value;
-  saveChoice("timetable-choice", key);
+  saveChoice(SAVE_KEY, key);
   const plan = TT.classes[key] || {};
-  const todayName = DAYS[new Date().getDay()];
+  const days = weekDays(), todayY = ymd(todayKST());
+  const lists = days.map((d) => plan[ymd(d)] || []);
+  const maxP = Math.max(0, ...lists.map((l) => Math.max(0, ...l.map((x) => x.period))));
+  $("#ttWeek").textContent = md(days[0]) + "(월) ~ " + md(days[4]) + "(금) 시간표";
+  const box = $("#ttBody");
+  box.textContent = "";
+  if (!maxP) { box.appendChild(el("p", SITE.timetable.empty, "note")); return; }
   const table = document.createElement("table");
   const head = table.insertRow();
   head.appendChild(el("th", ""));
-  TT.days.forEach((d) => head.appendChild(el("th", d, d === todayName ? "today" : "")));
-  TT.periods.forEach((p, i) => {
-    const row = table.insertRow();
-    row.appendChild(el("th", p));
-    TT.days.forEach((d) => row.appendChild(el("td", (plan[d] && plan[d][i]) || "", d === todayName ? "today" : "")));
+  days.forEach((d) => {
+    const th = el("th", "", ymd(d) === todayY ? "today" : "");
+    th.append(DAYS[d.getUTCDay()], document.createElement("br"), el("small", md(d)));
+    head.appendChild(th);
   });
-  $("#ttBody").textContent = "";
-  $("#ttBody").appendChild(table);
+  for (let p = 1; p <= maxP; p++) {
+    const row = table.insertRow();
+    row.appendChild(el("th", p + "교시"));
+    days.forEach((d, i) => {
+      const hit = lists[i].find((x) => x.period === p);
+      row.appendChild(el("td", hit ? hit.subject : "", ymd(d) === todayY ? "today" : ""));
+    });
+  }
+  box.appendChild(table);
 }
 
 async function renderTimetable() {
   try {
     TT = await loadJson(SITE.timetable.file);
+    if (!TT.classes || typeof TT.classes !== "object") throw new Error("classes 항목 없음");
     loaded.timetable = TT;
-    const saved = (readChoice("timetable-choice") || "").split("-");   // 저장된 학년·반
+    const saved = (readChoice(SAVE_KEY) || "").split("-");          // 저장된 학년·반
     const grades = gradesOf();
     const g = grades.includes(saved[0]) ? saved[0] : grades[0];
     fillSelect($("#grade"), grades, "학년", g);
@@ -426,7 +502,9 @@ async function renderTimetable() {
     $("#klass").onchange = drawTable;
     drawTable();
   } catch (e) {
+    console.error("[시간표 불러오기 실패]", e);
     $(".pick").hidden = true;
+    $("#ttWeek").hidden = true;
     $("#ttBody").textContent = SITE.timetable.error;
   }
 }
@@ -439,13 +517,13 @@ function formatTime(iso) {
 
 function renderFooter() {
   const f = SITE.footer, parts = Object.values(loaded);
-  const sources = [...new Set(parts.map((p) => p.source).filter(Boolean))].join(" / ") || f.none;
   const newest = parts.map((p) => p.updated).filter(Boolean).sort().pop();
   $("#footer").append(
     el("p", f.notice),
-    el("p", f.sourceLabel + ": " + sources),
+    el("p", f.sourceLabel + ": " + (parts.length ? f.source : f.none)),
     el("p", f.updatedLabel + ": " + (newest ? formatTime(newest) : f.none))
   );
+  if (parts.some((p) => p.sample)) $("#footer").appendChild(el("p", f.sample));   // 예시 자료가 섞여 있으면 알림
 }
 
 renderStatic();
