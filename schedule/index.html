@@ -52,6 +52,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--main);outline-offse
 .week b{min-width:5.5em;color:var(--main-dark)}
 
 /* ===== 학사일정 페이지 전용 ===== */
+:root{--sun:#B3261E;--sat:#2F5FB3}   /* 달력의 일요일 / 토요일 글자색 */
 ul.ev{list-style:none;margin:0;padding:0}
 ul.ev li{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .badge{flex:none;width:58px;text-align:center;background:var(--soft);border-top:4px solid var(--main);border-radius:10px;line-height:1.25;padding:4px 0;color:var(--main-dark)}
@@ -60,6 +61,45 @@ ul.ev li{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1
 .badge.today{background:var(--accent)}
 .range{display:block;color:var(--sub);font-size:.9rem}
 .state{margin:0;color:var(--sub)}
+
+/* 달력 위쪽: 이전 달 / 제목 / 다음 달 / 오늘 */
+.cal-head{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.cal-head h2{flex:1;margin:0;text-align:center}
+.cal-btn{font:inherit;font-weight:700;min-width:40px;height:40px;padding:0 12px;border:1px solid var(--main);background:#fff;color:var(--main-dark);border-radius:10px;cursor:pointer}
+.cal-btn:disabled{opacity:.35;cursor:not-allowed}
+.cal-btn:not(:disabled):hover{background:var(--soft)}
+
+/* 달력 격자: 7칸 */
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.dow{text-align:center;font-size:.85rem;font-weight:700;color:var(--sub);padding:2px 0}
+.dow.sun{color:var(--sun)} .dow.sat{color:var(--sat)}
+.day{font:inherit;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:3px;min-height:54px;padding:6px 2px 4px;background:#fff;border:1px solid var(--line);border-radius:12px;cursor:pointer}
+.day:hover{border-color:var(--main)}
+.day .n{font-weight:700;line-height:1.2}
+.day.sun .n{color:var(--sun)} .day.sat .n{color:var(--sat)}
+.day.today{background:var(--accent);border-color:var(--main)}
+.day.sel{background:var(--main);border-color:var(--main)}
+.day.sel .n{color:#fff}
+.dots{display:flex;gap:3px;min-height:6px}                 /* 행사가 있는 날: 작은 점 (모바일) */
+.dots i{width:6px;height:6px;border-radius:50%;background:var(--main)}
+.day.sel .dots i{background:#fff}
+.chips{display:none}                                       /* 행사 이름 (넓은 화면에서만 표시) */
+.chip{display:block;width:100%;padding:1px 6px;border-radius:6px;background:var(--soft);color:var(--main-dark);font-size:.75rem;line-height:1.45;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip.more{background:none;color:var(--sub);padding-left:2px}
+.day.sel .chip{background:rgba(255,255,255,.18);color:#fff}
+.day.sel .chip.more{background:none}
+@media(min-width:600px){
+  .day{min-height:96px;align-items:stretch;padding:6px}
+  .day .n{text-align:left}
+  .dots{display:none}
+  .chips{display:grid;gap:2px}
+}
+
+/* 선택한 날짜의 세부 내용 / 이 달의 행사 목록 */
+.dday{display:inline-block;margin-left:6px;padding:0 10px;border-radius:999px;background:var(--accent);color:var(--main-dark);font-size:.85rem;font-weight:700;vertical-align:middle}
+.bullet{flex:none;width:10px;height:10px;border-radius:50%;background:var(--main)}
+.evbtn{font:inherit;color:inherit;display:flex;gap:14px;align-items:center;width:100%;padding:0;background:none;border:0;text-align:left;cursor:pointer}
+.evbtn:hover .badge{background:var(--accent)}
 
 /* ===== 배치: G 좌측 메뉴형 (모바일은 가로 알약 메뉴, 넓은 화면은 좌측 세로 메뉴) ===== */
 .side{display:none}
@@ -89,12 +129,12 @@ ul.ev li{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1
 
 <div id="page" data-d="g">
   <section class="pagehead"><div class="wrap">
-    <p class="crumb">홈 › 학사일정</p><h1>학사일정</h1><p>앞으로 예정된 학교 행사를 확인합니다.</p>
+    <p class="crumb">홈 › 학사일정</p><h1>학사일정</h1><p>학교 행사를 달력으로 확인하고, 날짜를 선택하여 자세한 내용을 볼 수 있습니다.</p>
   </div></section>
   <main class="wrap page-main">
     <div class="layout">
       <nav class="side nav-s" id="side" aria-label="세션 메뉴"><a href="../meal/">급식</a><a href="./" aria-current="page">학사일정</a><a href="../timetable/">시간표</a></nav>
-      <div class="stack" id="body" aria-live="polite"><section class="card"><h2>학사일정</h2><p class="state">학사일정을 불러오는 중입니다…</p></section></div>
+      <div class="stack" id="body"><section class="card"><h2>학사일정</h2><p class="state">학사일정을 불러오는 중입니다…</p></section></div>
     </div>
   </main>
 </div>
@@ -105,6 +145,7 @@ ul.ev li{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1
    학사일정 페이지 스크립트 (순수 JS, 빌드 불필요)
    - 자료: schedule/data/schedule.json (GitHub Actions가 매일 갱신)
    - 자료 구조: { updated, range:{from,to}, schedule:[{date:"YYYYMMDD", event:"행사명"}] }
+   - 화면: 월간 달력 + 선택한 날짜의 세부 내용 + 이 달의 행사 목록 (자료 구조는 이전과 같음)
    ============================================================ */
 const DATA_URL = "data/schedule.json";           // 이 페이지(schedule/) 기준 상대경로
 const $ = (q) => document.querySelector(q);
@@ -130,11 +171,11 @@ function isNext(a, b) {
   return gap <= 1 || (gap === 3 && parseYmd(a).getUTCDay() === 5);
 }
 function mergeEvents(list) {
-  const out = [];
+  const out = [], lastBy = {};   // lastBy: 행사명별로 가장 최근에 만든 묶음 (다른 행사가 같은 날 섞여도 이어 붙일 수 있음)
   list.forEach((e) => {
-    const last = out[out.length - 1];
-    if (last && last.event === e.event && isNext(last.end, e.date)) last.end = e.date;
-    else out.push({ start: e.date, end: e.date, event: e.event });
+    const l = lastBy[e.event];
+    if (l && isNext(l.end, e.date)) { l.end = e.date; if (!l.dates.includes(e.date)) l.dates.push(e.date); }
+    else { const it = { start: e.date, end: e.date, event: e.event, dates: [e.date] }; lastBy[e.event] = it; out.push(it); }
   });
   return out;
 }
@@ -154,10 +195,121 @@ function renderFooter(data) {
   if (data && data.sample) line("현재 화면은 예시 자료입니다. 자동 갱신이 실행되면 실제 자료로 바뀝니다.");   // 예시 자료일 때만 표시
 }
 
-function itemHtml(e) {
-  const d = parseYmd(e.start), isNow = e.start <= ymd(t0) && e.end >= ymd(t0);
-  const range = e.end !== e.start ? `<span class="range">${md(d)} ~ ${md(parseYmd(e.end))}</span>` : "";
-  return `<li><span class="badge${isNow ? " today" : ""}"><small>${d.getUTCMonth() + 1}월</small><b>${d.getUTCDate()}</b><small>${WEEK[d.getUTCDay()]}</small></span><span>${esc(e.event)}${range}</span></li>`;
+/* ---------- 달력 상태 ----------
+   S.byDate : { "YYYYMMDD": ["행사명", ...] }   날짜별 행사
+   S.merged : [{start, end, event, dates}]      며칠짜리 행사를 하나로 합친 목록
+   S.minM / S.maxM : 이동할 수 있는 달의 범위 ("YYYYMM")
+   S.cur : 지금 보고 있는 달 ("YYYYMM"),  S.sel : 선택한 날짜 ("YYYYMMDD") */
+let S = null;
+const ym = (d) => ymd(d).slice(0, 6);
+const monthLast = (key) => key + String(new Date(Date.UTC(+key.slice(0, 4), +key.slice(4), 0)).getUTCDate()).padStart(2, "0");
+const shiftMonth = (key, n) => ym(new Date(Date.UTC(+key.slice(0, 4), +key.slice(4) - 1 + n, 1)));
+const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* 이 달에서 처음 보여 줄 날짜: 이번 달이면 오늘, 아니면 첫 행사가 있는 날, 그것도 없으면 1일 */
+function defaultSel(key) {
+  if (key === ym(t0)) return ymd(t0);
+  const days = Object.keys(S.byDate).filter((k) => k.startsWith(key)).sort();
+  return days[0] || key + "01";
+}
+
+/* ---------- 달력 격자 그리기 ---------- */
+function renderCal() {
+  const y = +S.cur.slice(0, 4), m = +S.cur.slice(4);
+  $("#calTitle").textContent = `${y}년 ${m}월`;
+  $("#prev").disabled = S.cur <= S.minM;
+  $("#next").disabled = S.cur >= S.maxM;
+  const lead = new Date(Date.UTC(y, m - 1, 1)).getUTCDay();          // 1일이 시작하는 요일 (앞쪽 빈칸 수)
+  const days = new Date(Date.UTC(y, m, 0)).getUTCDate();             // 그 달의 날짜 수
+  const todayKey = ymd(t0), selHere = S.sel.slice(0, 6) === S.cur;
+  let h = "<span></span>".repeat(lead);
+  for (let d = 1; d <= days; d++) {
+    const key = S.cur + String(d).padStart(2, "0"), dow = (lead + d - 1) % 7, evs = S.byDate[key] || [];
+    const cls = ["day", dow === 0 ? "sun" : dow === 6 ? "sat" : "", key === todayKey ? "today" : "", key === S.sel ? "sel" : ""].join(" ");
+    const tab = (selHere ? key === S.sel : d === 1) ? 0 : -1;        // 키보드는 한 칸만 탭 이동 대상, 나머지는 방향키
+    const label = `${m}월 ${d}일 ${WEEK[dow]}요일${key === todayKey ? ", 오늘" : ""}${evs.length ? ", 행사 " + evs.length + "건" : ""}`;
+    const dots = evs.slice(0, 3).map(() => "<i></i>").join("");
+    const chips = evs.slice(0, 2).map((n) => `<span class="chip">${esc(n)}</span>`).join("") +
+      (evs.length > 2 ? `<span class="chip more">외 ${evs.length - 2}건</span>` : "");
+    h += `<button type="button" class="${cls}" data-date="${key}" tabindex="${tab}" aria-pressed="${key === S.sel}" aria-label="${label}">` +
+      `<span class="n">${d}</span><span class="dots">${dots}</span><span class="chips">${chips}</span></button>`;
+  }
+  $("#grid").innerHTML = h;
+}
+
+/* ---------- 선택한 날짜의 세부 내용 ---------- */
+function renderDetail() {
+  const k = S.sel, d = parseYmd(k), evs = S.byDate[k] || [];
+  const diff = Math.round((d - t0) / 86400000);
+  const dd = diff === 0 ? "오늘" : diff > 0 ? `D-${diff}` : `${-diff}일 전`;
+  const items = evs.map((name) => {
+    const mg = S.merged.find((x) => x.event === name && x.start <= k && k <= x.end);
+    const range = mg && mg.end !== mg.start ? `<span class="range">기간: ${md(parseYmd(mg.start))} ~ ${md(parseYmd(mg.end))}</span>` : "";
+    return `<li><span class="bullet"></span><span>${esc(name)}${range}</span></li>`;
+  }).join("");
+  $("#detail").innerHTML = `<h2>${d.getUTCMonth() + 1}월 ${d.getUTCDate()}일 ${WEEK[d.getUTCDay()]}요일<span class="dday">${dd}</span></h2>` +
+    (evs.length ? `<ul class="ev">${items}</ul>` : `<p class="note">이 날은 등록된 학사일정이 없습니다.</p>`);
+}
+
+/* ---------- 이 달의 행사 목록 (누르면 그 날짜가 선택됨) ---------- */
+function renderList() {
+  const first = S.cur + "01", last = monthLast(S.cur);
+  const list = S.merged.filter((e) => e.dates.some((x) => x >= first && x <= last));
+  const body = list.length ? `<ul class="ev">${list.map((e) => {
+    const d = parseYmd(e.start), isNow = e.start <= ymd(t0) && e.end >= ymd(t0);
+    const go = e.dates.find((x) => x >= first && x <= last);          // 이 달에서 처음 나오는 날짜
+    const range = e.end !== e.start ? `<span class="range">${md(d)} ~ ${md(parseYmd(e.end))}</span>` : "";
+    return `<li><button type="button" class="evbtn" data-date="${go}"><span class="badge${isNow ? " today" : ""}"><small>${d.getUTCMonth() + 1}월</small><b>${d.getUTCDate()}</b><small>${WEEK[d.getUTCDay()]}</small></span><span>${esc(e.event)}${range}</span></button></li>`;
+  }).join("")}</ul>` : `<p class="note">이 달에는 등록된 학사일정이 없습니다.</p>`;
+  $("#list").innerHTML = `<h2>${+S.cur.slice(4)}월 행사 목록</h2>${body}`;
+}
+
+const renderAll = () => { renderCal(); renderDetail(); renderList(); };
+
+/* 날짜 선택. opts.focus: 달력 칸에 키보드 초점 유지 / opts.scroll: 세부 내용이 보이도록 스크롤 */
+function pick(k, opts = {}) {
+  S.sel = k; S.cur = k.slice(0, 6);
+  renderAll();
+  if (opts.focus) { const b = $(`#grid [data-date="${k}"]`); if (b) b.focus({ preventScroll: true }); }
+  if (opts.scroll) $("#detail").scrollIntoView({ block: "nearest", behavior: reduceMotion() ? "auto" : "smooth" });
+}
+function goMonth(key) { S.cur = key; S.sel = defaultSel(key); renderAll(); }
+
+function mountCalendar() {
+  $("#body").innerHTML =
+    `<section class="card">
+       <div class="cal-head">
+         <button type="button" class="cal-btn" id="prev" aria-label="이전 달">‹</button>
+         <h2 id="calTitle"></h2>
+         <button type="button" class="cal-btn" id="next" aria-label="다음 달">›</button>
+         <button type="button" class="cal-btn" id="goToday">오늘</button>
+       </div>
+       <div class="cal-grid" aria-hidden="true">${WEEK.map((w, i) => `<span class="dow${i === 0 ? " sun" : i === 6 ? " sat" : ""}">${w}</span>`).join("")}</div>
+       <div class="cal-grid" id="grid" role="group" aria-label="날짜 선택"></div>
+       <p class="note">날짜를 선택하면 아래에서 자세한 내용을 볼 수 있습니다. (방향키로도 이동할 수 있습니다.)</p>
+     </section>
+     <section class="card" id="detail" aria-live="polite"></section>
+     <section class="card" id="list"></section>`;
+  $("#prev").onclick = () => goMonth(shiftMonth(S.cur, -1));
+  $("#next").onclick = () => goMonth(shiftMonth(S.cur, 1));
+  $("#goToday").onclick = () => pick(ymd(t0));
+  $("#grid").addEventListener("click", (e) => {
+    const b = e.target.closest(".day");
+    if (b) pick(b.dataset.date, { focus: true, scroll: true });
+  });
+  $("#grid").addEventListener("keydown", (e) => {                     // 방향키: 날짜 이동 (달이 바뀌어도 이어서 이동)
+    const step = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 }[e.key];
+    const b = e.target.closest(".day");
+    if (!step || !b) return;
+    e.preventDefault();
+    const t = ymd(addDays(parseYmd(b.dataset.date), step));
+    if (t.slice(0, 6) >= S.minM && t.slice(0, 6) <= S.maxM) pick(t, { focus: true });
+  });
+  $("#list").addEventListener("click", (e) => {
+    const b = e.target.closest(".evbtn");
+    if (b) pick(b.dataset.date, { scroll: true });
+  });
+  renderAll();
 }
 
 async function init() {
@@ -167,17 +319,16 @@ async function init() {
     const data = await res.json();
     if (!Array.isArray(data.schedule)) throw new Error("자료 형식이 올바르지 않습니다 (schedule 항목 없음)");
     const sorted = data.schedule.slice().sort((a, b) => a.date.localeCompare(b.date));
-    const upcoming = mergeEvents(sorted).filter((e) => e.end >= ymd(t0));   // 지난 행사는 빼고 앞으로 남은 것만
     renderFooter(data);
-    if (!upcoming.length) {
-      $("#body").innerHTML = card("학사일정", `<p class="note">예정된 학사일정이 없습니다.</p>`);
+    if (!sorted.length) {
+      $("#body").innerHTML = card("학사일정", `<p class="note">등록된 학사일정이 없습니다.</p>`);
       return;
     }
-    const months = {};                                              // 시작 달별로 묶기
-    upcoming.forEach((e) => { (months[e.start.slice(0, 6)] = months[e.start.slice(0, 6)] || []).push(e); });
-    $("#body").innerHTML = Object.keys(months).sort().map((k) =>
-      card(`${k.slice(0, 4)}년 ${+k.slice(4)}월`, `<ul class="ev">${months[k].map(itemHtml).join("")}</ul>`)
-    ).join("");
+    const byDate = {};
+    sorted.forEach((e) => { const a = (byDate[e.date] = byDate[e.date] || []); if (!a.includes(e.event)) a.push(e.event); });
+    const months = sorted.map((e) => e.date.slice(0, 6)).concat(ym(t0)).sort();   // 자료가 있는 달 + 이번 달
+    S = { byDate, merged: mergeEvents(sorted), minM: months[0], maxM: months[months.length - 1], cur: ym(t0), sel: ymd(t0) };
+    mountCalendar();
   } catch (e) {
     console.error("[학사일정 불러오기 실패]", e);                    // 개발자 도구(F12) 콘솔에서 원인 확인
     renderFooter(null);
