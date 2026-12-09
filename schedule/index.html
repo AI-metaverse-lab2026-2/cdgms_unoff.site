@@ -55,10 +55,6 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--main);outline-offse
 :root{--sun:#B3261E;--sat:#2F5FB3}   /* 달력의 일요일 / 토요일 글자색 */
 ul.ev{list-style:none;margin:0;padding:0}
 ul.ev li{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
-.badge{flex:none;width:58px;text-align:center;background:var(--soft);border-top:4px solid var(--main);border-radius:10px;line-height:1.25;padding:4px 0;color:var(--main-dark)}
-.badge b{display:block;font-size:1.3rem}
-.badge small{display:block;font-size:.75rem;color:var(--sub)}
-.badge.today{background:var(--accent)}
 .range{display:block;color:var(--sub);font-size:.9rem}
 .state{margin:0;color:var(--sub)}
 
@@ -98,8 +94,44 @@ ul.ev li{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1
 /* 선택한 날짜의 세부 내용 / 이 달의 행사 목록 */
 .dday{display:inline-block;margin-left:6px;padding:0 10px;border-radius:999px;background:var(--accent);color:var(--main-dark);font-size:.85rem;font-weight:700;vertical-align:middle}
 .bullet{flex:none;width:10px;height:10px;border-radius:50%;background:var(--main)}
-.evbtn{font:inherit;color:inherit;display:flex;gap:14px;align-items:center;width:100%;padding:0;background:none;border:0;text-align:left;cursor:pointer}
-.evbtn:hover .badge{background:var(--accent)}
+
+/* 이 달의 행사 목록: 접을 수 있는 카드 + 간단한 표 */
+details.card>summary{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;list-style:none;cursor:pointer;font-size:1.3rem;font-weight:700;color:var(--main-dark)}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::after{content:"▾";flex:none;font-size:1rem;color:var(--sub);transition:transform .2s}
+details.card[open]>summary::after{transform:rotate(180deg)}
+.cnt{margin-left:6px;font-size:.9rem;font-weight:400;color:var(--sub)}
+.evt{width:100%;margin-top:8px;border-collapse:collapse;font-size:.95rem}
+.evt th{padding:6px 4px;text-align:left;font-size:.85rem;color:var(--sub);border-bottom:1px solid var(--line)}
+.evt td{padding:2px 4px;border-bottom:1px solid var(--line)}
+.evt td:first-child{width:1%;white-space:nowrap;padding-right:16px}
+.evt tr.sel td{background:var(--soft)}
+.dbtn{font:inherit;font-weight:700;color:var(--main-dark);min-height:44px;padding:0;background:none;border:0;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px;cursor:pointer}
+
+/* ===== 모바일(600px 미만) 보정 =====
+   참고한 기준 (출처는 대화 답변에 함께 적음)
+   - Material Design 날짜 선택기: 날짜 칸 터치 영역 최소 32x32dp, 좌우 여백 24dp  https://m2.material.io/components/date-pickers
+   - Material 밀도 가이드: 요소를 촘촘하게 할수록 여백을 넓히고, 눈에 보이는 크기가 작아도 터치 영역은 48px 유지  https://m2.material.io/blog/material-density-web
+   - 모바일 본문 16px, 터치 대상 사이 최소 간격 1.3mm(약 5px)  https://conversionxl.com/blog/mobile-forms/ */
+@media(max-width:599px){
+  #body{gap:20px}
+  .cal-head{gap:10px;margin-bottom:16px}
+  .cal-head h2{font-size:1.15rem}
+  .cal-btn{position:relative;min-width:40px;height:40px;padding:0 10px;font-size:.95rem;border-color:var(--line)}
+  .cal-btn::after{content:"";position:absolute;inset:-4px}      /* 보이는 크기는 40px, 터치 영역은 48px */
+  .cal-grid{gap:6px 2px}
+  .dow{font-size:.8rem;padding-bottom:4px}
+  .day{min-height:48px;gap:3px;padding:6px 0 4px;border-color:transparent;background:transparent;border-radius:12px}
+  .day:hover{border-color:transparent}
+  .day .n{font-size:1rem}
+  .day.today{background:transparent;box-shadow:inset 0 0 0 2px var(--main)}   /* 오늘: 테두리만, 선택: 색 채움 */
+  .day.today.sel{background:var(--main)}
+  .dots{min-height:5px}
+  .dots i{width:5px;height:5px}
+  .hint{display:none}                                           /* 방향키 안내는 모바일에서 숨김 */
+  details.card>summary{font-size:1.15rem}
+  .evt{font-size:.9rem}
+}
 
 /* ===== 배치: G 좌측 메뉴형 (모바일은 가로 알약 메뉴, 넓은 화면은 좌측 세로 메뉴) ===== */
 .side{display:none}
@@ -251,17 +283,20 @@ function renderDetail() {
     (evs.length ? `<ul class="ev">${items}</ul>` : `<p class="note">이 날은 등록된 학사일정이 없습니다.</p>`);
 }
 
-/* ---------- 이 달의 행사 목록 (누르면 그 날짜가 선택됨) ---------- */
+/* ---------- 이 달의 행사 목록: 접을 수 있는 간단한 표 (날짜를 누르면 그 날짜가 선택됨) ---------- */
 function renderList() {
-  const first = S.cur + "01", last = monthLast(S.cur);
+  const first = S.cur + "01", last = monthLast(S.cur), n = +S.cur.slice(4);
   const list = S.merged.filter((e) => e.dates.some((x) => x >= first && x <= last));
-  const body = list.length ? `<ul class="ev">${list.map((e) => {
-    const d = parseYmd(e.start), isNow = e.start <= ymd(t0) && e.end >= ymd(t0);
-    const go = e.dates.find((x) => x >= first && x <= last);          // 이 달에서 처음 나오는 날짜
-    const range = e.end !== e.start ? `<span class="range">${md(d)} ~ ${md(parseYmd(e.end))}</span>` : "";
-    return `<li><button type="button" class="evbtn" data-date="${go}"><span class="badge${isNow ? " today" : ""}"><small>${d.getUTCMonth() + 1}월</small><b>${d.getUTCDate()}</b><small>${WEEK[d.getUTCDay()]}</small></span><span>${esc(e.event)}${range}</span></button></li>`;
-  }).join("")}</ul>` : `<p class="note">이 달에는 등록된 학사일정이 없습니다.</p>`;
-  $("#list").innerHTML = `<h2>${+S.cur.slice(4)}월 행사 목록</h2>${body}`;
+  $("#listSum").innerHTML = `<span>${n}월 행사 목록<span class="cnt">${list.length}건</span></span>`;
+  $("#listBody").innerHTML = list.length
+    ? `<table class="evt"><thead><tr><th scope="col">날짜</th><th scope="col">행사</th></tr></thead><tbody>${list.map((e) => {
+        const s0 = parseYmd(e.start), e0 = parseYmd(e.end);
+        const date = e.start === e.end ? `${md(s0)}(${WEEK[s0.getUTCDay()]})`
+          : `${md(s0)}~${s0.getUTCMonth() === e0.getUTCMonth() ? e0.getUTCDate() : md(e0)}`;
+        const go = e.dates.find((x) => x >= first && x <= last);        // 이 달에서 처음 나오는 날짜
+        return `<tr${e.dates.includes(S.sel) ? ' class="sel"' : ""}><td><button type="button" class="dbtn" data-date="${go}">${date}</button></td><td>${esc(e.event)}</td></tr>`;
+      }).join("")}</tbody></table>`
+    : `<p class="note">이 달에는 등록된 학사일정이 없습니다.</p>`;
 }
 
 const renderAll = () => { renderCal(); renderDetail(); renderList(); };
@@ -286,10 +321,10 @@ function mountCalendar() {
        </div>
        <div class="cal-grid" aria-hidden="true">${WEEK.map((w, i) => `<span class="dow${i === 0 ? " sun" : i === 6 ? " sat" : ""}">${w}</span>`).join("")}</div>
        <div class="cal-grid" id="grid" role="group" aria-label="날짜 선택"></div>
-       <p class="note">날짜를 선택하면 아래에서 자세한 내용을 볼 수 있습니다. (방향키로도 이동할 수 있습니다.)</p>
+       <p class="note">날짜를 선택하면 아래에서 자세한 내용을 볼 수 있습니다.<span class="hint"> (방향키로도 이동할 수 있습니다.)</span></p>
      </section>
      <section class="card" id="detail" aria-live="polite"></section>
-     <section class="card" id="list"></section>`;
+     <details class="card" id="list"><summary id="listSum"></summary><div id="listBody"></div></details>`;
   $("#prev").onclick = () => goMonth(shiftMonth(S.cur, -1));
   $("#next").onclick = () => goMonth(shiftMonth(S.cur, 1));
   $("#goToday").onclick = () => pick(ymd(t0));
@@ -306,9 +341,10 @@ function mountCalendar() {
     if (t.slice(0, 6) >= S.minM && t.slice(0, 6) <= S.maxM) pick(t, { focus: true });
   });
   $("#list").addEventListener("click", (e) => {
-    const b = e.target.closest(".evbtn");
+    const b = e.target.closest(".dbtn");
     if (b) pick(b.dataset.date, { scroll: true });
   });
+  if (window.matchMedia("(min-width:800px)").matches) $("#list").open = true;   // 넓은 화면은 펼친 채로, 모바일은 접힌 채로 시작
   renderAll();
 }
 
