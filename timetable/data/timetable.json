@@ -1,171 +1,11 @@
 {
-  "updated": "2026-12-13T17:56:26+09:00",
+  "updated": "2026-12-14T18:16:04+09:00",
   "range": {
-    "from": "20261207",
-    "to": "20270110"
+    "from": "20261214",
+    "to": "20270111"
   },
   "classes": {
     "1-1": {
-      "20261207": [
-        {
-          "period": 1,
-          "subject": "사회"
-        },
-        {
-          "period": 2,
-          "subject": "도덕"
-        },
-        {
-          "period": 3,
-          "subject": "영어"
-        },
-        {
-          "period": 4,
-          "subject": "국어"
-        },
-        {
-          "period": 5,
-          "subject": "수학"
-        },
-        {
-          "period": 6,
-          "subject": "짝 토론의 이해와 실천"
-        }
-      ],
-      "20261208": [
-        {
-          "period": 1,
-          "subject": "국어"
-        },
-        {
-          "period": 2,
-          "subject": "국어"
-        },
-        {
-          "period": 3,
-          "subject": "수학"
-        },
-        {
-          "period": 4,
-          "subject": "체육"
-        },
-        {
-          "period": 5,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 6,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 7,
-          "subject": "과학"
-        }
-      ],
-      "20261209": [
-        {
-          "period": 1,
-          "subject": "영어"
-        },
-        {
-          "period": 2,
-          "subject": "수학"
-        },
-        {
-          "period": 3,
-          "subject": "미술"
-        },
-        {
-          "period": 4,
-          "subject": "미술"
-        },
-        {
-          "period": 5,
-          "subject": "체육"
-        },
-        {
-          "period": 6,
-          "subject": "음악"
-        },
-        {
-          "period": 7,
-          "subject": "국어"
-        }
-      ],
-      "20261210": [
-        {
-          "period": 1,
-          "subject": "과학"
-        },
-        {
-          "period": 2,
-          "subject": "과학"
-        },
-        {
-          "period": 3,
-          "subject": "영어"
-        },
-        {
-          "period": 4,
-          "subject": "동아리활동"
-        },
-        {
-          "period": 5,
-          "subject": "사회"
-        },
-        {
-          "period": 6,
-          "subject": "영어"
-        },
-        {
-          "period": 7,
-          "subject": "음악"
-        }
-      ],
-      "20261211": [
-        {
-          "period": 1,
-          "subject": "체육"
-        },
-        {
-          "period": 2,
-          "subject": "국어"
-        },
-        {
-          "period": 3,
-          "subject": "수학"
-        },
-        {
-          "period": 4,
-          "subject": "도덕"
-        },
-        {
-          "period": 5,
-          "subject": "자율·자치활동"
-        },
-        {
-          "period": 6,
-          "subject": "자율·자치활동"
-        }
-      ],
-      "20261212": [
-        {
-          "period": 1,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 2,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 3,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 4,
-          "subject": "토요휴업일"
-        }
-      ],
       "20261214": [
         {
           "period": 1,
@@ -628,170 +468,126 @@
         {
           "period": 4,
           "subject": "토요휴업일"
+        }
+      ],
+      "20270104": [
+        {
+          "period": 1,
+          "subject": "사회"
+        },
+        {
+          "period": 2,
+          "subject": "도덕"
+        },
+        {
+          "period": 3,
+          "subject": "영어"
+        },
+        {
+          "period": 4,
+          "subject": "국어"
+        },
+        {
+          "period": 5,
+          "subject": "수학"
+        },
+        {
+          "period": 6,
+          "subject": "짝 토론의 이해와 실천"
+        }
+      ],
+      "20270105": [
+        {
+          "period": 1,
+          "subject": "국어"
+        },
+        {
+          "period": 2,
+          "subject": "국어"
+        },
+        {
+          "period": 3,
+          "subject": "수학"
+        },
+        {
+          "period": 4,
+          "subject": "체육"
+        },
+        {
+          "period": 5,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 6,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 7,
+          "subject": "과학"
+        }
+      ],
+      "20270106": [
+        {
+          "period": 1,
+          "subject": "영어"
+        },
+        {
+          "period": 2,
+          "subject": "수학"
+        },
+        {
+          "period": 3,
+          "subject": "미술"
+        },
+        {
+          "period": 4,
+          "subject": "미술"
+        },
+        {
+          "period": 5,
+          "subject": "체육"
+        },
+        {
+          "period": 6,
+          "subject": "음악"
+        },
+        {
+          "period": 7,
+          "subject": "국어"
+        }
+      ],
+      "20270107": [
+        {
+          "period": 1,
+          "subject": "과학"
+        },
+        {
+          "period": 2,
+          "subject": "과학"
+        },
+        {
+          "period": 3,
+          "subject": "영어"
+        },
+        {
+          "period": 4,
+          "subject": "동아리활동"
+        },
+        {
+          "period": 5,
+          "subject": "사회"
+        },
+        {
+          "period": 6,
+          "subject": "영어"
+        },
+        {
+          "period": 7,
+          "subject": "음악"
         }
       ]
     },
     "1-2": {
-      "20261207": [
-        {
-          "period": 1,
-          "subject": "국어"
-        },
-        {
-          "period": 2,
-          "subject": "영어"
-        },
-        {
-          "period": 3,
-          "subject": "수학"
-        },
-        {
-          "period": 4,
-          "subject": "과학"
-        },
-        {
-          "period": 5,
-          "subject": "사회"
-        },
-        {
-          "period": 6,
-          "subject": "짝 토론의 이해와 실천"
-        }
-      ],
-      "20261208": [
-        {
-          "period": 1,
-          "subject": "과학"
-        },
-        {
-          "period": 2,
-          "subject": "과학"
-        },
-        {
-          "period": 3,
-          "subject": "사회"
-        },
-        {
-          "period": 4,
-          "subject": "수학"
-        },
-        {
-          "period": 5,
-          "subject": "체육"
-        },
-        {
-          "period": 6,
-          "subject": "도덕"
-        },
-        {
-          "period": 7,
-          "subject": "영어"
-        }
-      ],
-      "20261209": [
-        {
-          "period": 1,
-          "subject": "체육"
-        },
-        {
-          "period": 2,
-          "subject": "영어"
-        },
-        {
-          "period": 3,
-          "subject": "국어"
-        },
-        {
-          "period": 4,
-          "subject": "국어"
-        },
-        {
-          "period": 5,
-          "subject": "수학"
-        },
-        {
-          "period": 6,
-          "subject": "국어"
-        },
-        {
-          "period": 7,
-          "subject": "음악"
-        }
-      ],
-      "20261210": [
-        {
-          "period": 1,
-          "subject": "미술"
-        },
-        {
-          "period": 2,
-          "subject": "미술"
-        },
-        {
-          "period": 3,
-          "subject": "도덕"
-        },
-        {
-          "period": 4,
-          "subject": "동아리활동"
-        },
-        {
-          "period": 5,
-          "subject": "수학"
-        },
-        {
-          "period": 6,
-          "subject": "영어"
-        },
-        {
-          "period": 7,
-          "subject": "음악"
-        }
-      ],
-      "20261211": [
-        {
-          "period": 1,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 2,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 3,
-          "subject": "체육"
-        },
-        {
-          "period": 4,
-          "subject": "국어"
-        },
-        {
-          "period": 5,
-          "subject": "자율·자치활동"
-        },
-        {
-          "period": 6,
-          "subject": "자율·자치활동"
-        }
-      ],
-      "20261212": [
-        {
-          "period": 1,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 2,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 3,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 4,
-          "subject": "토요휴업일"
-        }
-      ],
       "20261214": [
         {
           "period": 1,
@@ -1254,170 +1050,126 @@
         {
           "period": 4,
           "subject": "토요휴업일"
+        }
+      ],
+      "20270104": [
+        {
+          "period": 1,
+          "subject": "국어"
+        },
+        {
+          "period": 2,
+          "subject": "영어"
+        },
+        {
+          "period": 3,
+          "subject": "수학"
+        },
+        {
+          "period": 4,
+          "subject": "과학"
+        },
+        {
+          "period": 5,
+          "subject": "사회"
+        },
+        {
+          "period": 6,
+          "subject": "짝 토론의 이해와 실천"
+        }
+      ],
+      "20270105": [
+        {
+          "period": 1,
+          "subject": "과학"
+        },
+        {
+          "period": 2,
+          "subject": "과학"
+        },
+        {
+          "period": 3,
+          "subject": "사회"
+        },
+        {
+          "period": 4,
+          "subject": "수학"
+        },
+        {
+          "period": 5,
+          "subject": "체육"
+        },
+        {
+          "period": 6,
+          "subject": "도덕"
+        },
+        {
+          "period": 7,
+          "subject": "영어"
+        }
+      ],
+      "20270106": [
+        {
+          "period": 1,
+          "subject": "체육"
+        },
+        {
+          "period": 2,
+          "subject": "영어"
+        },
+        {
+          "period": 3,
+          "subject": "국어"
+        },
+        {
+          "period": 4,
+          "subject": "국어"
+        },
+        {
+          "period": 5,
+          "subject": "수학"
+        },
+        {
+          "period": 6,
+          "subject": "국어"
+        },
+        {
+          "period": 7,
+          "subject": "음악"
+        }
+      ],
+      "20270107": [
+        {
+          "period": 1,
+          "subject": "미술"
+        },
+        {
+          "period": 2,
+          "subject": "미술"
+        },
+        {
+          "period": 3,
+          "subject": "도덕"
+        },
+        {
+          "period": 4,
+          "subject": "동아리활동"
+        },
+        {
+          "period": 5,
+          "subject": "수학"
+        },
+        {
+          "period": 6,
+          "subject": "영어"
+        },
+        {
+          "period": 7,
+          "subject": "음악"
         }
       ]
     },
     "1-3": {
-      "20261207": [
-        {
-          "period": 1,
-          "subject": "체육"
-        },
-        {
-          "period": 2,
-          "subject": "국어"
-        },
-        {
-          "period": 3,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 4,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 5,
-          "subject": "영어"
-        },
-        {
-          "period": 6,
-          "subject": "짝 토론의 이해와 실천"
-        }
-      ],
-      "20261208": [
-        {
-          "period": 1,
-          "subject": "미술"
-        },
-        {
-          "period": 2,
-          "subject": "미술"
-        },
-        {
-          "period": 3,
-          "subject": "체육"
-        },
-        {
-          "period": 4,
-          "subject": "도덕"
-        },
-        {
-          "period": 5,
-          "subject": "사회"
-        },
-        {
-          "period": 6,
-          "subject": "과학"
-        },
-        {
-          "period": 7,
-          "subject": "수학"
-        }
-      ],
-      "20261209": [
-        {
-          "period": 1,
-          "subject": "음악"
-        },
-        {
-          "period": 2,
-          "subject": "체육"
-        },
-        {
-          "period": 3,
-          "subject": "과학"
-        },
-        {
-          "period": 4,
-          "subject": "과학"
-        },
-        {
-          "period": 5,
-          "subject": "국어"
-        },
-        {
-          "period": 6,
-          "subject": "수학"
-        },
-        {
-          "period": 7,
-          "subject": "영어"
-        }
-      ],
-      "20261210": [
-        {
-          "period": 1,
-          "subject": "국어"
-        },
-        {
-          "period": 2,
-          "subject": "국어"
-        },
-        {
-          "period": 3,
-          "subject": "수학"
-        },
-        {
-          "period": 4,
-          "subject": "동아리활동"
-        },
-        {
-          "period": 5,
-          "subject": "도덕"
-        },
-        {
-          "period": 6,
-          "subject": "영어"
-        },
-        {
-          "period": 7,
-          "subject": "음악"
-        }
-      ],
-      "20261211": [
-        {
-          "period": 1,
-          "subject": "국어"
-        },
-        {
-          "period": 2,
-          "subject": "수학"
-        },
-        {
-          "period": 3,
-          "subject": "사회"
-        },
-        {
-          "period": 4,
-          "subject": "영어"
-        },
-        {
-          "period": 5,
-          "subject": "자율·자치활동"
-        },
-        {
-          "period": 6,
-          "subject": "자율·자치활동"
-        }
-      ],
-      "20261212": [
-        {
-          "period": 1,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 2,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 3,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 4,
-          "subject": "토요휴업일"
-        }
-      ],
       "20261214": [
         {
           "period": 1,
@@ -1880,170 +1632,126 @@
         {
           "period": 4,
           "subject": "토요휴업일"
+        }
+      ],
+      "20270104": [
+        {
+          "period": 1,
+          "subject": "체육"
+        },
+        {
+          "period": 2,
+          "subject": "국어"
+        },
+        {
+          "period": 3,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 4,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 5,
+          "subject": "영어"
+        },
+        {
+          "period": 6,
+          "subject": "짝 토론의 이해와 실천"
+        }
+      ],
+      "20270105": [
+        {
+          "period": 1,
+          "subject": "미술"
+        },
+        {
+          "period": 2,
+          "subject": "미술"
+        },
+        {
+          "period": 3,
+          "subject": "체육"
+        },
+        {
+          "period": 4,
+          "subject": "도덕"
+        },
+        {
+          "period": 5,
+          "subject": "사회"
+        },
+        {
+          "period": 6,
+          "subject": "과학"
+        },
+        {
+          "period": 7,
+          "subject": "수학"
+        }
+      ],
+      "20270106": [
+        {
+          "period": 1,
+          "subject": "음악"
+        },
+        {
+          "period": 2,
+          "subject": "체육"
+        },
+        {
+          "period": 3,
+          "subject": "과학"
+        },
+        {
+          "period": 4,
+          "subject": "과학"
+        },
+        {
+          "period": 5,
+          "subject": "국어"
+        },
+        {
+          "period": 6,
+          "subject": "수학"
+        },
+        {
+          "period": 7,
+          "subject": "영어"
+        }
+      ],
+      "20270107": [
+        {
+          "period": 1,
+          "subject": "국어"
+        },
+        {
+          "period": 2,
+          "subject": "국어"
+        },
+        {
+          "period": 3,
+          "subject": "수학"
+        },
+        {
+          "period": 4,
+          "subject": "동아리활동"
+        },
+        {
+          "period": 5,
+          "subject": "도덕"
+        },
+        {
+          "period": 6,
+          "subject": "영어"
+        },
+        {
+          "period": 7,
+          "subject": "음악"
         }
       ]
     },
     "2-1": {
-      "20261207": [
-        {
-          "period": 1,
-          "subject": "체육"
-        },
-        {
-          "period": 2,
-          "subject": "진로와 직업"
-        },
-        {
-          "period": 3,
-          "subject": "수학"
-        },
-        {
-          "period": 4,
-          "subject": "정보"
-        },
-        {
-          "period": 5,
-          "subject": "도덕"
-        },
-        {
-          "period": 6,
-          "subject": "기술·가정"
-        }
-      ],
-      "20261208": [
-        {
-          "period": 1,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 2,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 3,
-          "subject": "도덕"
-        },
-        {
-          "period": 4,
-          "subject": "국어"
-        },
-        {
-          "period": 5,
-          "subject": "영어"
-        },
-        {
-          "period": 6,
-          "subject": "역사"
-        },
-        {
-          "period": 7,
-          "subject": "수학"
-        }
-      ],
-      "20261209": [
-        {
-          "period": 1,
-          "subject": "과학"
-        },
-        {
-          "period": 2,
-          "subject": "보건"
-        },
-        {
-          "period": 3,
-          "subject": "체육"
-        },
-        {
-          "period": 4,
-          "subject": "체육"
-        },
-        {
-          "period": 5,
-          "subject": "국어"
-        },
-        {
-          "period": 6,
-          "subject": "수학"
-        },
-        {
-          "period": 7,
-          "subject": "영어"
-        }
-      ],
-      "20261210": [
-        {
-          "period": 1,
-          "subject": "국어"
-        },
-        {
-          "period": 2,
-          "subject": "국어"
-        },
-        {
-          "period": 3,
-          "subject": "과학"
-        },
-        {
-          "period": 4,
-          "subject": "역사"
-        },
-        {
-          "period": 5,
-          "subject": "동아리활동"
-        },
-        {
-          "period": 6,
-          "subject": "미술"
-        },
-        {
-          "period": 7,
-          "subject": "미술"
-        }
-      ],
-      "20261211": [
-        {
-          "period": 1,
-          "subject": "과학"
-        },
-        {
-          "period": 2,
-          "subject": "음악"
-        },
-        {
-          "period": 3,
-          "subject": "수학"
-        },
-        {
-          "period": 4,
-          "subject": "영어"
-        },
-        {
-          "period": 5,
-          "subject": "자율·자치활동"
-        },
-        {
-          "period": 6,
-          "subject": "자율·자치활동"
-        }
-      ],
-      "20261212": [
-        {
-          "period": 1,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 2,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 3,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 4,
-          "subject": "토요휴업일"
-        }
-      ],
       "20261214": [
         {
           "period": 1,
@@ -2506,170 +2214,126 @@
         {
           "period": 4,
           "subject": "토요휴업일"
+        }
+      ],
+      "20270104": [
+        {
+          "period": 1,
+          "subject": "체육"
+        },
+        {
+          "period": 2,
+          "subject": "진로와 직업"
+        },
+        {
+          "period": 3,
+          "subject": "수학"
+        },
+        {
+          "period": 4,
+          "subject": "정보"
+        },
+        {
+          "period": 5,
+          "subject": "도덕"
+        },
+        {
+          "period": 6,
+          "subject": "기술·가정"
+        }
+      ],
+      "20270105": [
+        {
+          "period": 1,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 2,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 3,
+          "subject": "도덕"
+        },
+        {
+          "period": 4,
+          "subject": "국어"
+        },
+        {
+          "period": 5,
+          "subject": "영어"
+        },
+        {
+          "period": 6,
+          "subject": "역사"
+        },
+        {
+          "period": 7,
+          "subject": "수학"
+        }
+      ],
+      "20270106": [
+        {
+          "period": 1,
+          "subject": "과학"
+        },
+        {
+          "period": 2,
+          "subject": "보건"
+        },
+        {
+          "period": 3,
+          "subject": "체육"
+        },
+        {
+          "period": 4,
+          "subject": "체육"
+        },
+        {
+          "period": 5,
+          "subject": "국어"
+        },
+        {
+          "period": 6,
+          "subject": "수학"
+        },
+        {
+          "period": 7,
+          "subject": "영어"
+        }
+      ],
+      "20270107": [
+        {
+          "period": 1,
+          "subject": "국어"
+        },
+        {
+          "period": 2,
+          "subject": "국어"
+        },
+        {
+          "period": 3,
+          "subject": "과학"
+        },
+        {
+          "period": 4,
+          "subject": "역사"
+        },
+        {
+          "period": 5,
+          "subject": "동아리활동"
+        },
+        {
+          "period": 6,
+          "subject": "미술"
+        },
+        {
+          "period": 7,
+          "subject": "미술"
         }
       ]
     },
     "2-2": {
-      "20261207": [
-        {
-          "period": 1,
-          "subject": "도덕"
-        },
-        {
-          "period": 2,
-          "subject": "수학"
-        },
-        {
-          "period": 3,
-          "subject": "체육"
-        },
-        {
-          "period": 4,
-          "subject": "역사"
-        },
-        {
-          "period": 5,
-          "subject": "과학"
-        },
-        {
-          "period": 6,
-          "subject": "정보"
-        }
-      ],
-      "20261208": [
-        {
-          "period": 1,
-          "subject": "국어"
-        },
-        {
-          "period": 2,
-          "subject": "국어"
-        },
-        {
-          "period": 3,
-          "subject": "진로와 직업"
-        },
-        {
-          "period": 4,
-          "subject": "영어"
-        },
-        {
-          "period": 5,
-          "subject": "수학"
-        },
-        {
-          "period": 6,
-          "subject": "영어"
-        },
-        {
-          "period": 7,
-          "subject": "과학"
-        }
-      ],
-      "20261209": [
-        {
-          "period": 1,
-          "subject": "보건"
-        },
-        {
-          "period": 2,
-          "subject": "도덕"
-        },
-        {
-          "period": 3,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 4,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 5,
-          "subject": "과학"
-        },
-        {
-          "period": 6,
-          "subject": "국어"
-        },
-        {
-          "period": 7,
-          "subject": "수학"
-        }
-      ],
-      "20261210": [
-        {
-          "period": 1,
-          "subject": "체육"
-        },
-        {
-          "period": 2,
-          "subject": "체육"
-        },
-        {
-          "period": 3,
-          "subject": "음악"
-        },
-        {
-          "period": 4,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 5,
-          "subject": "동아리활동"
-        },
-        {
-          "period": 6,
-          "subject": "미술"
-        },
-        {
-          "period": 7,
-          "subject": "미술"
-        }
-      ],
-      "20261211": [
-        {
-          "period": 1,
-          "subject": "수학"
-        },
-        {
-          "period": 2,
-          "subject": "역사"
-        },
-        {
-          "period": 3,
-          "subject": "영어"
-        },
-        {
-          "period": 4,
-          "subject": "국어"
-        },
-        {
-          "period": 5,
-          "subject": "자율·자치활동"
-        },
-        {
-          "period": 6,
-          "subject": "자율·자치활동"
-        }
-      ],
-      "20261212": [
-        {
-          "period": 1,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 2,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 3,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 4,
-          "subject": "토요휴업일"
-        }
-      ],
       "20261214": [
         {
           "period": 1,
@@ -3132,170 +2796,126 @@
         {
           "period": 4,
           "subject": "토요휴업일"
+        }
+      ],
+      "20270104": [
+        {
+          "period": 1,
+          "subject": "도덕"
+        },
+        {
+          "period": 2,
+          "subject": "수학"
+        },
+        {
+          "period": 3,
+          "subject": "체육"
+        },
+        {
+          "period": 4,
+          "subject": "역사"
+        },
+        {
+          "period": 5,
+          "subject": "과학"
+        },
+        {
+          "period": 6,
+          "subject": "정보"
+        }
+      ],
+      "20270105": [
+        {
+          "period": 1,
+          "subject": "국어"
+        },
+        {
+          "period": 2,
+          "subject": "국어"
+        },
+        {
+          "period": 3,
+          "subject": "진로와 직업"
+        },
+        {
+          "period": 4,
+          "subject": "영어"
+        },
+        {
+          "period": 5,
+          "subject": "수학"
+        },
+        {
+          "period": 6,
+          "subject": "영어"
+        },
+        {
+          "period": 7,
+          "subject": "과학"
+        }
+      ],
+      "20270106": [
+        {
+          "period": 1,
+          "subject": "보건"
+        },
+        {
+          "period": 2,
+          "subject": "도덕"
+        },
+        {
+          "period": 3,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 4,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 5,
+          "subject": "과학"
+        },
+        {
+          "period": 6,
+          "subject": "국어"
+        },
+        {
+          "period": 7,
+          "subject": "수학"
+        }
+      ],
+      "20270107": [
+        {
+          "period": 1,
+          "subject": "체육"
+        },
+        {
+          "period": 2,
+          "subject": "체육"
+        },
+        {
+          "period": 3,
+          "subject": "음악"
+        },
+        {
+          "period": 4,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 5,
+          "subject": "동아리활동"
+        },
+        {
+          "period": 6,
+          "subject": "미술"
+        },
+        {
+          "period": 7,
+          "subject": "미술"
         }
       ]
     },
     "2-3": {
-      "20261207": [
-        {
-          "period": 1,
-          "subject": "수학"
-        },
-        {
-          "period": 2,
-          "subject": "체육"
-        },
-        {
-          "period": 3,
-          "subject": "국어"
-        },
-        {
-          "period": 4,
-          "subject": "과학"
-        },
-        {
-          "period": 5,
-          "subject": "정보"
-        },
-        {
-          "period": 6,
-          "subject": "도덕"
-        }
-      ],
-      "20261208": [
-        {
-          "period": 1,
-          "subject": "체육"
-        },
-        {
-          "period": 2,
-          "subject": "체육"
-        },
-        {
-          "period": 3,
-          "subject": "보건"
-        },
-        {
-          "period": 4,
-          "subject": "역사"
-        },
-        {
-          "period": 5,
-          "subject": "진로와 직업"
-        },
-        {
-          "period": 6,
-          "subject": "수학"
-        },
-        {
-          "period": 7,
-          "subject": "영어"
-        }
-      ],
-      "20261209": [
-        {
-          "period": 1,
-          "subject": "도덕"
-        },
-        {
-          "period": 2,
-          "subject": "과학"
-        },
-        {
-          "period": 3,
-          "subject": "국어"
-        },
-        {
-          "period": 4,
-          "subject": "국어"
-        },
-        {
-          "period": 5,
-          "subject": "수학"
-        },
-        {
-          "period": 6,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 7,
-          "subject": "국어"
-        }
-      ],
-      "20261210": [
-        {
-          "period": 1,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 2,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 3,
-          "subject": "수학"
-        },
-        {
-          "period": 4,
-          "subject": "영어"
-        },
-        {
-          "period": 5,
-          "subject": "동아리활동"
-        },
-        {
-          "period": 6,
-          "subject": "미술"
-        },
-        {
-          "period": 7,
-          "subject": "미술"
-        }
-      ],
-      "20261211": [
-        {
-          "period": 1,
-          "subject": "영어"
-        },
-        {
-          "period": 2,
-          "subject": "과학"
-        },
-        {
-          "period": 3,
-          "subject": "역사"
-        },
-        {
-          "period": 4,
-          "subject": "음악"
-        },
-        {
-          "period": 5,
-          "subject": "자율·자치활동"
-        },
-        {
-          "period": 6,
-          "subject": "자율·자치활동"
-        }
-      ],
-      "20261212": [
-        {
-          "period": 1,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 2,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 3,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 4,
-          "subject": "토요휴업일"
-        }
-      ],
       "20261214": [
         {
           "period": 1,
@@ -3758,170 +3378,126 @@
         {
           "period": 4,
           "subject": "토요휴업일"
+        }
+      ],
+      "20270104": [
+        {
+          "period": 1,
+          "subject": "수학"
+        },
+        {
+          "period": 2,
+          "subject": "체육"
+        },
+        {
+          "period": 3,
+          "subject": "국어"
+        },
+        {
+          "period": 4,
+          "subject": "과학"
+        },
+        {
+          "period": 5,
+          "subject": "정보"
+        },
+        {
+          "period": 6,
+          "subject": "도덕"
+        }
+      ],
+      "20270105": [
+        {
+          "period": 1,
+          "subject": "체육"
+        },
+        {
+          "period": 2,
+          "subject": "체육"
+        },
+        {
+          "period": 3,
+          "subject": "보건"
+        },
+        {
+          "period": 4,
+          "subject": "역사"
+        },
+        {
+          "period": 5,
+          "subject": "진로와 직업"
+        },
+        {
+          "period": 6,
+          "subject": "수학"
+        },
+        {
+          "period": 7,
+          "subject": "영어"
+        }
+      ],
+      "20270106": [
+        {
+          "period": 1,
+          "subject": "도덕"
+        },
+        {
+          "period": 2,
+          "subject": "과학"
+        },
+        {
+          "period": 3,
+          "subject": "국어"
+        },
+        {
+          "period": 4,
+          "subject": "국어"
+        },
+        {
+          "period": 5,
+          "subject": "수학"
+        },
+        {
+          "period": 6,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 7,
+          "subject": "국어"
+        }
+      ],
+      "20270107": [
+        {
+          "period": 1,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 2,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 3,
+          "subject": "수학"
+        },
+        {
+          "period": 4,
+          "subject": "영어"
+        },
+        {
+          "period": 5,
+          "subject": "동아리활동"
+        },
+        {
+          "period": 6,
+          "subject": "미술"
+        },
+        {
+          "period": 7,
+          "subject": "미술"
         }
       ]
     },
     "3-1": {
-      "20261207": [
-        {
-          "period": 1,
-          "subject": "음악"
-        },
-        {
-          "period": 2,
-          "subject": "정보"
-        },
-        {
-          "period": 3,
-          "subject": "영어"
-        },
-        {
-          "period": 4,
-          "subject": "수학"
-        },
-        {
-          "period": 5,
-          "subject": "체육"
-        },
-        {
-          "period": 6,
-          "subject": "짝토론의 이해와 실천"
-        }
-      ],
-      "20261208": [
-        {
-          "period": 1,
-          "subject": "영어"
-        },
-        {
-          "period": 2,
-          "subject": "영어"
-        },
-        {
-          "period": 3,
-          "subject": "과학"
-        },
-        {
-          "period": 4,
-          "subject": "국어"
-        },
-        {
-          "period": 5,
-          "subject": "체육"
-        },
-        {
-          "period": 6,
-          "subject": "사회"
-        },
-        {
-          "period": 7,
-          "subject": "기술·가정"
-        }
-      ],
-      "20261209": [
-        {
-          "period": 1,
-          "subject": "영어"
-        },
-        {
-          "period": 2,
-          "subject": "수학"
-        },
-        {
-          "period": 3,
-          "subject": "국어"
-        },
-        {
-          "period": 4,
-          "subject": "국어"
-        },
-        {
-          "period": 5,
-          "subject": "사회"
-        },
-        {
-          "period": 6,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 7,
-          "subject": "과학"
-        }
-      ],
-      "20261210": [
-        {
-          "period": 1,
-          "subject": "역사"
-        },
-        {
-          "period": 2,
-          "subject": "역사"
-        },
-        {
-          "period": 3,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 4,
-          "subject": "과학"
-        },
-        {
-          "period": 5,
-          "subject": "국어"
-        },
-        {
-          "period": 6,
-          "subject": "동아리활동"
-        },
-        {
-          "period": 7,
-          "subject": "체육"
-        }
-      ],
-      "20261211": [
-        {
-          "period": 1,
-          "subject": "미술"
-        },
-        {
-          "period": 2,
-          "subject": "과학"
-        },
-        {
-          "period": 3,
-          "subject": "진로와 직업"
-        },
-        {
-          "period": 4,
-          "subject": "수학"
-        },
-        {
-          "period": 5,
-          "subject": "자율활동"
-        },
-        {
-          "period": 6,
-          "subject": "자율활동"
-        }
-      ],
-      "20261212": [
-        {
-          "period": 1,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 2,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 3,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 4,
-          "subject": "토요휴업일"
-        }
-      ],
       "20261214": [
         {
           "period": 1,
@@ -4384,170 +3960,126 @@
         {
           "period": 4,
           "subject": "토요휴업일"
+        }
+      ],
+      "20270104": [
+        {
+          "period": 1,
+          "subject": "음악"
+        },
+        {
+          "period": 2,
+          "subject": "정보"
+        },
+        {
+          "period": 3,
+          "subject": "영어"
+        },
+        {
+          "period": 4,
+          "subject": "수학"
+        },
+        {
+          "period": 5,
+          "subject": "체육"
+        },
+        {
+          "period": 6,
+          "subject": "짝토론의 이해와 실천"
+        }
+      ],
+      "20270105": [
+        {
+          "period": 1,
+          "subject": "영어"
+        },
+        {
+          "period": 2,
+          "subject": "영어"
+        },
+        {
+          "period": 3,
+          "subject": "과학"
+        },
+        {
+          "period": 4,
+          "subject": "국어"
+        },
+        {
+          "period": 5,
+          "subject": "체육"
+        },
+        {
+          "period": 6,
+          "subject": "사회"
+        },
+        {
+          "period": 7,
+          "subject": "기술·가정"
+        }
+      ],
+      "20270106": [
+        {
+          "period": 1,
+          "subject": "영어"
+        },
+        {
+          "period": 2,
+          "subject": "수학"
+        },
+        {
+          "period": 3,
+          "subject": "국어"
+        },
+        {
+          "period": 4,
+          "subject": "국어"
+        },
+        {
+          "period": 5,
+          "subject": "사회"
+        },
+        {
+          "period": 6,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 7,
+          "subject": "과학"
+        }
+      ],
+      "20270107": [
+        {
+          "period": 1,
+          "subject": "역사"
+        },
+        {
+          "period": 2,
+          "subject": "역사"
+        },
+        {
+          "period": 3,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 4,
+          "subject": "과학"
+        },
+        {
+          "period": 5,
+          "subject": "국어"
+        },
+        {
+          "period": 6,
+          "subject": "동아리활동"
+        },
+        {
+          "period": 7,
+          "subject": "체육"
         }
       ]
     },
     "3-2": {
-      "20261207": [
-        {
-          "period": 1,
-          "subject": "영어"
-        },
-        {
-          "period": 2,
-          "subject": "과학"
-        },
-        {
-          "period": 3,
-          "subject": "정보"
-        },
-        {
-          "period": 4,
-          "subject": "미술"
-        },
-        {
-          "period": 5,
-          "subject": "음악"
-        },
-        {
-          "period": 6,
-          "subject": "짝토론의 이해와 실천"
-        }
-      ],
-      "20261208": [
-        {
-          "period": 1,
-          "subject": "국어"
-        },
-        {
-          "period": 2,
-          "subject": "국어"
-        },
-        {
-          "period": 3,
-          "subject": "수학"
-        },
-        {
-          "period": 4,
-          "subject": "영어"
-        },
-        {
-          "period": 5,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 6,
-          "subject": "과학"
-        },
-        {
-          "period": 7,
-          "subject": "체육"
-        }
-      ],
-      "20261209": [
-        {
-          "period": 1,
-          "subject": "사회"
-        },
-        {
-          "period": 2,
-          "subject": "진로와 직업"
-        },
-        {
-          "period": 3,
-          "subject": "역사"
-        },
-        {
-          "period": 4,
-          "subject": "역사"
-        },
-        {
-          "period": 5,
-          "subject": "수학"
-        },
-        {
-          "period": 6,
-          "subject": "국어"
-        },
-        {
-          "period": 7,
-          "subject": "기술·가정"
-        }
-      ],
-      "20261210": [
-        {
-          "period": 1,
-          "subject": "영어"
-        },
-        {
-          "period": 2,
-          "subject": "영어"
-        },
-        {
-          "period": 3,
-          "subject": "사회"
-        },
-        {
-          "period": 4,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 5,
-          "subject": "과학"
-        },
-        {
-          "period": 6,
-          "subject": "동아리활동"
-        },
-        {
-          "period": 7,
-          "subject": "체육"
-        }
-      ],
-      "20261211": [
-        {
-          "period": 1,
-          "subject": "수학"
-        },
-        {
-          "period": 2,
-          "subject": "체육"
-        },
-        {
-          "period": 3,
-          "subject": "국어"
-        },
-        {
-          "period": 4,
-          "subject": "과학"
-        },
-        {
-          "period": 5,
-          "subject": "자율활동"
-        },
-        {
-          "period": 6,
-          "subject": "자율활동"
-        }
-      ],
-      "20261212": [
-        {
-          "period": 1,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 2,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 3,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 4,
-          "subject": "토요휴업일"
-        }
-      ],
       "20261214": [
         {
           "period": 1,
@@ -5010,170 +4542,126 @@
         {
           "period": 4,
           "subject": "토요휴업일"
+        }
+      ],
+      "20270104": [
+        {
+          "period": 1,
+          "subject": "영어"
+        },
+        {
+          "period": 2,
+          "subject": "과학"
+        },
+        {
+          "period": 3,
+          "subject": "정보"
+        },
+        {
+          "period": 4,
+          "subject": "미술"
+        },
+        {
+          "period": 5,
+          "subject": "음악"
+        },
+        {
+          "period": 6,
+          "subject": "짝토론의 이해와 실천"
+        }
+      ],
+      "20270105": [
+        {
+          "period": 1,
+          "subject": "국어"
+        },
+        {
+          "period": 2,
+          "subject": "국어"
+        },
+        {
+          "period": 3,
+          "subject": "수학"
+        },
+        {
+          "period": 4,
+          "subject": "영어"
+        },
+        {
+          "period": 5,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 6,
+          "subject": "과학"
+        },
+        {
+          "period": 7,
+          "subject": "체육"
+        }
+      ],
+      "20270106": [
+        {
+          "period": 1,
+          "subject": "사회"
+        },
+        {
+          "period": 2,
+          "subject": "진로와 직업"
+        },
+        {
+          "period": 3,
+          "subject": "역사"
+        },
+        {
+          "period": 4,
+          "subject": "역사"
+        },
+        {
+          "period": 5,
+          "subject": "수학"
+        },
+        {
+          "period": 6,
+          "subject": "국어"
+        },
+        {
+          "period": 7,
+          "subject": "기술·가정"
+        }
+      ],
+      "20270107": [
+        {
+          "period": 1,
+          "subject": "영어"
+        },
+        {
+          "period": 2,
+          "subject": "영어"
+        },
+        {
+          "period": 3,
+          "subject": "사회"
+        },
+        {
+          "period": 4,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 5,
+          "subject": "과학"
+        },
+        {
+          "period": 6,
+          "subject": "동아리활동"
+        },
+        {
+          "period": 7,
+          "subject": "체육"
         }
       ]
     },
     "3-3": {
-      "20261207": [
-        {
-          "period": 1,
-          "subject": "정보"
-        },
-        {
-          "period": 2,
-          "subject": "영어"
-        },
-        {
-          "period": 3,
-          "subject": "진로와 직업"
-        },
-        {
-          "period": 4,
-          "subject": "체육"
-        },
-        {
-          "period": 5,
-          "subject": "국어"
-        },
-        {
-          "period": 6,
-          "subject": "짝토론의 이해와 실천"
-        }
-      ],
-      "20261208": [
-        {
-          "period": 1,
-          "subject": "역사"
-        },
-        {
-          "period": 2,
-          "subject": "역사"
-        },
-        {
-          "period": 3,
-          "subject": "음악"
-        },
-        {
-          "period": 4,
-          "subject": "과학"
-        },
-        {
-          "period": 5,
-          "subject": "수학"
-        },
-        {
-          "period": 6,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 7,
-          "subject": "미술"
-        }
-      ],
-      "20261209": [
-        {
-          "period": 1,
-          "subject": "수학"
-        },
-        {
-          "period": 2,
-          "subject": "사회"
-        },
-        {
-          "period": 3,
-          "subject": "영어"
-        },
-        {
-          "period": 4,
-          "subject": "영어"
-        },
-        {
-          "period": 5,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 6,
-          "subject": "체육"
-        },
-        {
-          "period": 7,
-          "subject": "과학"
-        }
-      ],
-      "20261210": [
-        {
-          "period": 1,
-          "subject": "국어"
-        },
-        {
-          "period": 2,
-          "subject": "국어"
-        },
-        {
-          "period": 3,
-          "subject": "수학"
-        },
-        {
-          "period": 4,
-          "subject": "과학"
-        },
-        {
-          "period": 5,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 6,
-          "subject": "동아리활동"
-        },
-        {
-          "period": 7,
-          "subject": "체육"
-        }
-      ],
-      "20261211": [
-        {
-          "period": 1,
-          "subject": "과학"
-        },
-        {
-          "period": 2,
-          "subject": "국어"
-        },
-        {
-          "period": 3,
-          "subject": "영어"
-        },
-        {
-          "period": 4,
-          "subject": "사회"
-        },
-        {
-          "period": 5,
-          "subject": "자율활동"
-        },
-        {
-          "period": 6,
-          "subject": "자율활동"
-        }
-      ],
-      "20261212": [
-        {
-          "period": 1,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 2,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 3,
-          "subject": "토요휴업일"
-        },
-        {
-          "period": 4,
-          "subject": "토요휴업일"
-        }
-      ],
       "20261214": [
         {
           "period": 1,
@@ -5636,6 +5124,122 @@
         {
           "period": 4,
           "subject": "토요휴업일"
+        }
+      ],
+      "20270104": [
+        {
+          "period": 1,
+          "subject": "정보"
+        },
+        {
+          "period": 2,
+          "subject": "영어"
+        },
+        {
+          "period": 3,
+          "subject": "진로와 직업"
+        },
+        {
+          "period": 4,
+          "subject": "체육"
+        },
+        {
+          "period": 5,
+          "subject": "국어"
+        },
+        {
+          "period": 6,
+          "subject": "짝토론의 이해와 실천"
+        }
+      ],
+      "20270105": [
+        {
+          "period": 1,
+          "subject": "역사"
+        },
+        {
+          "period": 2,
+          "subject": "역사"
+        },
+        {
+          "period": 3,
+          "subject": "음악"
+        },
+        {
+          "period": 4,
+          "subject": "과학"
+        },
+        {
+          "period": 5,
+          "subject": "수학"
+        },
+        {
+          "period": 6,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 7,
+          "subject": "미술"
+        }
+      ],
+      "20270106": [
+        {
+          "period": 1,
+          "subject": "수학"
+        },
+        {
+          "period": 2,
+          "subject": "사회"
+        },
+        {
+          "period": 3,
+          "subject": "영어"
+        },
+        {
+          "period": 4,
+          "subject": "영어"
+        },
+        {
+          "period": 5,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 6,
+          "subject": "체육"
+        },
+        {
+          "period": 7,
+          "subject": "과학"
+        }
+      ],
+      "20270107": [
+        {
+          "period": 1,
+          "subject": "국어"
+        },
+        {
+          "period": 2,
+          "subject": "국어"
+        },
+        {
+          "period": 3,
+          "subject": "수학"
+        },
+        {
+          "period": 4,
+          "subject": "과학"
+        },
+        {
+          "period": 5,
+          "subject": "기술·가정"
+        },
+        {
+          "period": 6,
+          "subject": "동아리활동"
+        },
+        {
+          "period": 7,
+          "subject": "체육"
         }
       ]
     }
