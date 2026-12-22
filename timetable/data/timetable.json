@@ -1,8 +1,8 @@
 {
-  "updated": "2026-12-21T09:01:41+09:00",
+  "updated": "2026-12-22T11:28:59+09:00",
   "range": {
     "from": "20261221",
-    "to": "20270118"
+    "to": "20270119"
   },
   "classes": {
     "1-1": {
@@ -411,31 +411,15 @@
       "20270107": [
         {
           "period": 1,
-          "subject": "과학"
+          "subject": "자율·자치활동"
         },
         {
           "period": 2,
-          "subject": "과학"
+          "subject": "자율·자치활동"
         },
         {
           "period": 3,
-          "subject": "영어"
-        },
-        {
-          "period": 4,
-          "subject": "동아리활동"
-        },
-        {
-          "period": 5,
-          "subject": "사회"
-        },
-        {
-          "period": 6,
-          "subject": "영어"
-        },
-        {
-          "period": 7,
-          "subject": "음악"
+          "subject": "자율·자치활동"
         }
       ]
     },
@@ -845,31 +829,15 @@
       "20270107": [
         {
           "period": 1,
-          "subject": "미술"
+          "subject": "자율·자치활동"
         },
         {
           "period": 2,
-          "subject": "미술"
+          "subject": "자율·자치활동"
         },
         {
           "period": 3,
-          "subject": "도덕"
-        },
-        {
-          "period": 4,
-          "subject": "동아리활동"
-        },
-        {
-          "period": 5,
-          "subject": "수학"
-        },
-        {
-          "period": 6,
-          "subject": "영어"
-        },
-        {
-          "period": 7,
-          "subject": "음악"
+          "subject": "자율·자치활동"
         }
       ]
     },
@@ -1279,31 +1247,15 @@
       "20270107": [
         {
           "period": 1,
-          "subject": "국어"
+          "subject": "자율·자치활동"
         },
         {
           "period": 2,
-          "subject": "국어"
+          "subject": "자율·자치활동"
         },
         {
           "period": 3,
-          "subject": "수학"
-        },
-        {
-          "period": 4,
-          "subject": "동아리활동"
-        },
-        {
-          "period": 5,
-          "subject": "도덕"
-        },
-        {
-          "period": 6,
-          "subject": "영어"
-        },
-        {
-          "period": 7,
-          "subject": "음악"
+          "subject": "자율·자치활동"
         }
       ]
     },
@@ -1713,31 +1665,15 @@
       "20270107": [
         {
           "period": 1,
-          "subject": "국어"
+          "subject": "자율·자치활동"
         },
         {
           "period": 2,
-          "subject": "국어"
+          "subject": "자율·자치활동"
         },
         {
           "period": 3,
-          "subject": "과학"
-        },
-        {
-          "period": 4,
-          "subject": "역사"
-        },
-        {
-          "period": 5,
-          "subject": "동아리활동"
-        },
-        {
-          "period": 6,
-          "subject": "미술"
-        },
-        {
-          "period": 7,
-          "subject": "미술"
+          "subject": "자율·자치활동"
         }
       ]
     },
@@ -2147,31 +2083,15 @@
       "20270107": [
         {
           "period": 1,
-          "subject": "체육"
+          "subject": "자율·자치활동"
         },
         {
           "period": 2,
-          "subject": "체육"
+          "subject": "자율·자치활동"
         },
         {
           "period": 3,
-          "subject": "음악"
-        },
-        {
-          "period": 4,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 5,
-          "subject": "동아리활동"
-        },
-        {
-          "period": 6,
-          "subject": "미술"
-        },
-        {
-          "period": 7,
-          "subject": "미술"
+          "subject": "자율·자치활동"
         }
       ]
     },
@@ -2581,31 +2501,15 @@
       "20270107": [
         {
           "period": 1,
-          "subject": "기술·가정"
+          "subject": "자율·자치활동"
         },
         {
           "period": 2,
-          "subject": "기술·가정"
+          "subject": "자율·자치활동"
         },
         {
           "period": 3,
-          "subject": "수학"
-        },
-        {
-          "period": 4,
-          "subject": "영어"
-        },
-        {
-          "period": 5,
-          "subject": "동아리활동"
-        },
-        {
-          "period": 6,
-          "subject": "미술"
-        },
-        {
-          "period": 7,
-          "subject": "미술"
+          "subject": "자율·자치활동"
         }
       ]
     },
@@ -3015,31 +2919,15 @@
       "20270107": [
         {
           "period": 1,
-          "subject": "역사"
+          "subject": "자율활동"
         },
         {
           "period": 2,
-          "subject": "역사"
+          "subject": "자율활동"
         },
         {
           "period": 3,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 4,
-          "subject": "과학"
-        },
-        {
-          "period": 5,
-          "subject": "국어"
-        },
-        {
-          "period": 6,
-          "subject": "동아리활동"
-        },
-        {
-          "period": 7,
-          "subject": "체육"
+          "subject": "자율활동"
         }
       ]
     },
@@ -3449,31 +3337,15 @@
       "20270107": [
         {
           "period": 1,
-          "subject": "영어"
+          "subject": "자율활동"
         },
         {
           "period": 2,
-          "subject": "영어"
+          "subject": "자율활동"
         },
         {
           "period": 3,
-          "subject": "사회"
-        },
-        {
-          "period": 4,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 5,
-          "subject": "과학"
-        },
-        {
-          "period": 6,
-          "subject": "동아리활동"
-        },
-        {
-          "period": 7,
-          "subject": "체육"
+          "subject": "자율활동"
         }
       ]
     },
@@ -3883,31 +3755,15 @@
       "20270107": [
         {
           "period": 1,
-          "subject": "국어"
+          "subject": "자율활동"
         },
         {
           "period": 2,
-          "subject": "국어"
+          "subject": "자율활동"
         },
         {
           "period": 3,
-          "subject": "수학"
-        },
-        {
-          "period": 4,
-          "subject": "과학"
-        },
-        {
-          "period": 5,
-          "subject": "기술·가정"
-        },
-        {
-          "period": 6,
-          "subject": "동아리활동"
-        },
-        {
-          "period": 7,
-          "subject": "체육"
+          "subject": "자율활동"
         }
       ]
     }
